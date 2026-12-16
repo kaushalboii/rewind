@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <circle cx="250" cy="250" r="236" fill="#1a1a19" stroke="#ffd125" stroke-width="10"/>
+  <circle cx="250" cy="250" r="204" stroke="#545e34" stroke-width="4" stroke-dasharray="14 10"/>
+  <text x="250" y="232" text-anchor="middle" fill="#ffd125" font-family="sans-serif" font-weight="900" font-size="52" letter-spacing="6">KAUSHAL</text>
+  <text x="250" y="286" text-anchor="middle" fill="#eae5da" font-family="monospace" font-weight="700" font-size="24" letter-spacing="4">WILDARION · 360°</text>
+</svg>

@@ -1,0 +1,27 @@
+{
+  "name": "rewind",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@turf/turf": "^7.2.0",
+    "atropos": "^2.0.2",
+    "gsap": "^3.12.7",
+    "howler": "^2.2.4",
+    "lenis": "^1.1.20",
+    "lottie-web": "^5.12.2",
+    "pinia": "^2.3.0",
+    "three": "^0.172.0",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.1.0"
+  }
+}
