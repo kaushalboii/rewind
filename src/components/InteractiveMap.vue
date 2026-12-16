@@ -189,27 +189,25 @@ const handleHoverIn = (layer, el) => {
   if (window.innerWidth < 830 || hoveredLayers.value.includes(layer) || !el) return;
   hoveredLayers.value.push(layer);
   el.classList.add('over');
-  if (overlayRef.value && mapInstance) {
-    const paneTransform = mapInstance.getPanes().mapPane.style.transform;
-    overlayRef.value.style.transform = invertTranslate3d(paneTransform);
-    overlayRef.value.classList.add('active');
-  }
+  el.style.zIndex = '100001';
+  mapContainer.value?.classList.add('map--marker-hover');
 };
 
 const handleHoverOut = (layer, el) => {
   const idx = hoveredLayers.value.indexOf(layer);
   if (idx !== -1) {
     el?.classList.remove('over');
+    if (el) el.style.zIndex = '';
     hoveredLayers.value.splice(idx, 1);
   }
   if (hoveredLayers.value.length === 0) {
-    overlayRef.value?.classList.remove('active');
+    mapContainer.value?.classList.remove('map--marker-hover');
   }
 };
 
 const clearHoverState = () => {
   hoveredLayers.value = [];
-  overlayRef.value?.classList.remove('active');
+  mapContainer.value?.classList.remove('map--marker-hover');
 };
 
 const animateSmallTitle = (marker, action) => {
@@ -385,8 +383,6 @@ const renderMarkers = (afterRender = null) => {
       }),
     });
 
-    marker.addTo(clusterGroup);
-
     marker.on('add', () => {
       const el = marker.getElement();
       const inner = el?.querySelector('.customIcon__inner');
@@ -410,6 +406,8 @@ const renderMarkers = (afterRender = null) => {
         router.push(`/locations/${poi.uid}`);
       }
     });
+
+    marker.addTo(clusterGroup);
   });
 
   if (!mapInstance.hasLayer(clusterGroup)) clusterGroup.addTo(mapInstance);
@@ -671,5 +669,35 @@ onBeforeUnmount(() => {
 <style>
 .vintage-map-tile {
   filter: sepia(0.32) contrast(1.08) brightness(0.96) saturate(0.55);
+}
+
+.customOverlay {
+  display: none !important;
+}
+
+#map .leaflet-tile-pane,
+#map .leaflet-marker-icon {
+  transition: filter 0.2s ease-out;
+}
+
+#map.map--marker-hover .leaflet-tile-pane {
+  filter: brightness(0.76);
+}
+
+#map.map--marker-hover .leaflet-marker-icon:not(.over) {
+  filter: brightness(0.72) saturate(0.85);
+}
+
+#map .leaflet-marker-icon.over {
+  z-index: 100001 !important;
+  filter: none;
+}
+
+.customIcon__smallTitle p {
+  background: rgba(44, 58, 75, 0.94);
+  color: #f4f1ea;
+  padding: 5px 10px;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
 }
 </style>
