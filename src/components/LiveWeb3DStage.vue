@@ -205,10 +205,10 @@ onBeforeUnmount(() => {
   position: relative;
   width: 100%;
   background: radial-gradient(circle at 50% 35%, #162e42 0%, #0d141d 70%, #090d13 100%);
-  border: 2px solid #1d3c54;
-  border-top: 5px solid #22d39b;
+  border: 2px solid #3b4b5e;
+  border-top: 5px solid #dfd2bc;
   padding: 20px 22px 24px;
-  color: #f2eee5;
+  color: #f4f1ea;
   overflow: hidden;
   user-select: none;
   box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
@@ -233,9 +233,9 @@ onBeforeUnmount(() => {
 }
 
 .liveBadge {
-  background: rgba(34, 211, 155, 0.14);
-  border: 1px solid #22d39b;
-  color: #22d39b;
+  background: rgba(223, 210, 188, 0.14);
+  border: 1px solid #dfd2bc;
+  color: #dfd2bc;
   font-size: 1.15rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -245,8 +245,8 @@ onBeforeUnmount(() => {
 .urlChip {
   font-family: monospace;
   font-size: 1.25rem;
-  color: #6ab0c9;
-  background: rgba(15, 37, 55, 0.75);
+  color: #8a9eb3;
+  background: rgba(34, 44, 58, 0.75);
   padding: 5px 10px;
 }
 
@@ -257,9 +257,9 @@ onBeforeUnmount(() => {
 }
 
 .ctrlBtn {
-  background: #0f2537;
-  color: #f2eee5;
-  border: 1px solid #295272;
+  background: #2c3a4b;
+  color: #f4f1ea;
+  border: 1px solid #44576d;
   padding: 6px 11px;
   font-family: figtree, sans-serif;
   font-size: 1.15rem;
@@ -272,15 +272,15 @@ onBeforeUnmount(() => {
 
 .ctrlBtn:hover,
 .ctrlBtn.active {
-  background: #22d39b;
-  color: #091724;
-  border-color: #22d39b;
+  background: #dfd2bc;
+  color: #1e2631;
+  border-color: #dfd2bc;
 }
 
 .ctrlBtn--accent {
-  background: #22d39b;
-  color: #091724;
-  border-color: #22d39b;
+  background: #dfd2bc;
+  color: #1e2631;
+  border-color: #dfd2bc;
 }
 
 .live3dStage__scene {
@@ -299,8 +299,8 @@ onBeforeUnmount(() => {
   width: 90%;
   height: 280px;
   background-image:
-    linear-gradient(to right, rgba(34, 211, 155, 0.18) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 211, 155, 0.18) 1px, transparent 1px);
+    linear-gradient(to right, rgba(223, 210, 188, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(223, 210, 188, 0.18) 1px, transparent 1px);
   background-size: 36px 36px;
   mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);
   pointer-events: none;
@@ -311,11 +311,11 @@ onBeforeUnmount(() => {
   transform-style: preserve-3d;
   transition: transform 0.12s ease-out, width 0.3s ease;
   background: #0b1118;
-  border: 3px solid #22d39b;
+  border: 3px solid #dfd2bc;
   border-radius: 12px;
   box-shadow:
     -18px 26px 55px rgba(0, 0, 0, 0.65),
-    0 0 36px rgba(34, 211, 155, 0.18);
+    0 0 36px rgba(223, 210, 188, 0.18);
 }
 
 .live3dDevice--desktop {
@@ -333,8 +333,8 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   padding: 10px 16px;
-  background: #0f2537;
-  border-bottom: 1px solid #224663;
+  background: #2c3a4b;
+  border-bottom: 1px solid #3c4d61;
   border-radius: 9px 9px 0 0;
   cursor: grab;
 }
@@ -352,14 +352,14 @@ onBeforeUnmount(() => {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #22d39b;
+  background: #dfd2bc;
   opacity: 0.75;
 }
 
 .chromeTitle {
   font-family: special-elit, figtree, sans-serif;
   font-size: 1.3rem;
-  color: #f2eee5;
+  color: #f4f1ea;
   letter-spacing: 0.04em;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -368,7 +368,7 @@ onBeforeUnmount(() => {
 }
 
 .chromeExt {
-  color: #22d39b;
+  color: #dfd2bc;
   font-weight: 900;
   font-size: 1.5rem;
   text-decoration: none;
@@ -378,7 +378,7 @@ onBeforeUnmount(() => {
   position: relative;
   width: 100%;
   height: 480px;
-  background: #12151b;
+  background: #1e242c;
   overflow: hidden;
   border-radius: 0 0 9px 9px;
 }
@@ -398,13 +398,13 @@ onBeforeUnmount(() => {
 .dragShield {
   position: absolute;
   inset: 0;
-  background: rgba(15, 37, 55, 0.55);
+  background: rgba(34, 44, 58, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: special-elit, figtree, sans-serif;
   font-size: 2rem;
-  color: #22d39b;
+  color: #dfd2bc;
   letter-spacing: 0.08em;
 }
 
@@ -432,12 +432,12 @@ onBeforeUnmount(() => {
   max-width: 520px;
   padding: 28px;
   text-align: center;
-  background: rgba(15, 37, 55, 0.9);
-  border: 2px solid #22d39b;
+  background: rgba(34, 44, 58, 0.9);
+  border: 2px solid #dfd2bc;
 }
 
 .fallbackKicker {
-  color: #22d39b;
+  color: #dfd2bc;
   font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -446,7 +446,7 @@ onBeforeUnmount(() => {
 .screenFallback__overlay h3 {
   font-family: nirvana, figtree, sans-serif;
   font-size: 3.2rem;
-  color: #f2eee5;
+  color: #f4f1ea;
   margin: 8px 0;
 }
 
@@ -458,8 +458,8 @@ onBeforeUnmount(() => {
 
 .fallbackCta {
   display: inline-block;
-  background: #22d39b;
-  color: #091724;
+  background: #dfd2bc;
+  color: #1e2631;
   padding: 10px 20px;
   font-weight: 900;
   font-size: 1.35rem;
@@ -475,6 +475,6 @@ onBeforeUnmount(() => {
 }
 
 .live3dStage__hint strong {
-  color: #22d39b;
+  color: #dfd2bc;
 }
 </style>

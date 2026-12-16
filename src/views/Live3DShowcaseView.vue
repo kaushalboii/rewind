@@ -144,8 +144,8 @@ onMounted(() => {
   position: fixed;
   inset: 0;
   z-index: 22;
-  background: #12151b;
-  color: #f2eee5;
+  background: #1e242c;
+  color: #f4f1ea;
   overflow: hidden;
   font-family: figtree, sans-serif;
 }
@@ -182,9 +182,9 @@ onMounted(() => {
 
 .live3dPage__kicker {
   display: inline-block;
-  background: #0f2537;
-  color: #22d39b;
-  border: 1px solid #22d39b;
+  background: #2c3a4b;
+  color: #dfd2bc;
+  border: 1px solid #dfd2bc;
   font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -196,7 +196,7 @@ onMounted(() => {
   font-family: nirvana, figtree, sans-serif;
   font-size: clamp(3.2rem, 5vw, 5.6rem);
   margin: 0;
-  color: #f2eee5;
+  color: #f4f1ea;
   letter-spacing: 0.03em;
 }
 
@@ -207,8 +207,8 @@ onMounted(() => {
 }
 
 .topBtn {
-  background: #22d39b;
-  color: #091724;
+  background: #dfd2bc;
+  color: #1e2631;
   padding: 9px 16px;
   font-weight: 900;
   font-size: 1.25rem;
@@ -217,9 +217,9 @@ onMounted(() => {
 }
 
 .topBtn--ghost {
-  background: #0f2537;
-  color: #f2eee5;
-  border: 1px solid #6ab0c9;
+  background: #2c3a4b;
+  color: #f4f1ea;
+  border: 1px solid #8a9eb3;
 }
 
 .live3dPage__filterRow {
@@ -230,9 +230,9 @@ onMounted(() => {
 }
 
 .filterChip {
-  background: #0f2537;
-  color: #f2eee5;
-  border: 1px solid #2a4964;
+  background: #2c3a4b;
+  color: #f4f1ea;
+  border: 1px solid #44576d;
   padding: 7px 14px;
   font-size: 1.3rem;
   font-weight: 700;
@@ -240,9 +240,9 @@ onMounted(() => {
 }
 
 .filterChip.active {
-  background: #22d39b;
-  color: #091724;
-  border-color: #22d39b;
+  background: #dfd2bc;
+  color: #1e2631;
+  border-color: #dfd2bc;
 }
 
 .live3dDeck {
@@ -252,7 +252,7 @@ onMounted(() => {
 .live3dDeck h2 {
   font-family: special-elit, figtree, sans-serif;
   font-size: 2rem;
-  color: #22d39b;
+  color: #dfd2bc;
   margin: 0 0 16px;
 }
 
@@ -266,10 +266,10 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: #17202b;
-  border: 2px solid #243648;
+  background: #273241;
+  border: 2px solid #38485c;
   padding: 10px;
-  color: #f2eee5;
+  color: #f4f1ea;
   text-align: left;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -277,8 +277,8 @@ onMounted(() => {
 
 .deckCard:hover,
 .deckCard.active {
-  background: #0f2537;
-  border-color: #22d39b;
+  background: #2c3a4b;
+  border-color: #dfd2bc;
   transform: translateY(-2px);
 }
 
@@ -300,7 +300,7 @@ onMounted(() => {
 .deckCard__client {
   font-size: 1.1rem;
   font-weight: 800;
-  color: #22d39b;
+  color: #dfd2bc;
   text-transform: uppercase;
 }
 
@@ -314,6 +314,6 @@ onMounted(() => {
 .deckCard__info small {
   font-family: monospace;
   font-size: 1.15rem;
-  color: #6ab0c9;
+  color: #8a9eb3;
 }
 </style>

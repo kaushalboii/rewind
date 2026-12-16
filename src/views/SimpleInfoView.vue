@@ -80,12 +80,12 @@ const pageData = computed(() => {
 
 .aboutPortraitCard {
   position: relative;
-  background: #f2eee5;
+  background: #f4f1ea;
   padding: 14px 14px 18px;
   width: min(320px, 78vw);
   box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
   transform: rotate(-2.5deg);
-  border-bottom: 5px solid #22d39b;
+  border-bottom: 5px solid #dfd2bc;
 }
 
 .aboutPortraitCard__tape {
@@ -95,7 +95,7 @@ const pageData = computed(() => {
   width: 96px;
   height: 24px;
   transform: translateX(-50%) rotate(2deg);
-  background: rgba(34, 211, 155, 0.78);
+  background: rgba(223, 210, 188, 0.78);
 }
 
 .aboutPortraitCard img {
@@ -103,7 +103,7 @@ const pageData = computed(() => {
   height: 290px;
   object-fit: cover;
   object-position: top center;
-  background: #0f2537;
+  background: #2c3a4b;
   display: block;
 }
 
@@ -112,7 +112,7 @@ const pageData = computed(() => {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  color: #12151b;
+  color: #1e242c;
   font-family: figtree, sans-serif;
 }
 
@@ -125,7 +125,7 @@ const pageData = computed(() => {
 .aboutPortraitCard__caption span {
   font-size: 1.2rem;
   font-weight: 700;
-  color: #0f2537;
+  color: #2c3a4b;
 }
 
 .aboutQuickLinks {
@@ -135,8 +135,8 @@ const pageData = computed(() => {
 }
 
 .aboutQuickBtn {
-  background: #22d39b;
-  color: #091724;
+  background: #dfd2bc;
+  color: #1e2631;
   padding: 8px 14px;
   font-family: figtree, sans-serif;
   font-size: 1.25rem;
@@ -147,15 +147,15 @@ const pageData = computed(() => {
 }
 
 .aboutQuickBtn--alt {
-  background: #0f2537;
-  color: #22d39b;
-  border: 1px solid #22d39b;
+  background: #2c3a4b;
+  color: #dfd2bc;
+  border: 1px solid #dfd2bc;
   transform: rotate(1deg);
 }
 
 :deep(.legals__section a),
 :deep(.credits__section a) {
-  color: #22d39b;
+  color: #dfd2bc;
 }
 
 @media only screen and (max-width: 829px) {

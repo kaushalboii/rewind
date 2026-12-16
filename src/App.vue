@@ -261,7 +261,7 @@ onBeforeUnmount(() => {
 
 .indiaHudBar__pill {
   background: rgba(22, 23, 29, 0.9);
-  color: #f2eee5;
+  color: #f4f1ea;
   border: 1px solid #354b59;
   font-family: figtree, sans-serif;
   font-size: 1.15rem;
@@ -279,9 +279,9 @@ onBeforeUnmount(() => {
 
 .indiaHudBar__pill:hover,
 .indiaHudBar__pill.active {
-  background: #22d39b;
-  color: #12151b;
-  border-color: #22d39b;
+  background: #dfd2bc;
+  color: #1e242c;
+  border-color: #dfd2bc;
   transform: rotate(0deg) scale(1.04);
 }
 
@@ -290,9 +290,9 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: #0f2537;
-  color: #f2eee5;
-  border: 2px solid #22d39b;
+  background: #2c3a4b;
+  color: #f4f1ea;
+  border: 2px solid #dfd2bc;
   padding: 7px 14px;
   font-family: figtree, sans-serif;
   font-size: 1.25rem;
@@ -305,8 +305,8 @@ onBeforeUnmount(() => {
 }
 
 .indiaHudBar__gitLink:hover {
-  background: #22d39b;
-  color: #12151b;
+  background: #dfd2bc;
+  color: #1e242c;
   transform: rotate(0deg) scale(1.04);
 }
 
@@ -314,11 +314,11 @@ onBeforeUnmount(() => {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #22d39b;
+  background: #dfd2bc;
 }
 
 .indiaHudBar__gitLink .dot.live {
-  background: #3fe094;
+  background: #dcd0ba;
 }
 
 @media (max-width: 830px) {

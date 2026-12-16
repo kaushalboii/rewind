@@ -82,7 +82,7 @@
           <ul class="navComponent__nav__foot__right">
             <li>{{ $t('nav.socials.label') }}</li>
             <li v-for="(social, sIdx) in $tm('nav.socials.links')" :key="sIdx">
-              <a :href="social.link" target="_blank" rel="noopener" style="font-family: figtree, sans-serif; font-size: 1.4rem; color: #22d39b; font-weight: 700; text-transform: uppercase;">
+              <a :href="social.link" target="_blank" rel="noopener" style="font-family: figtree, sans-serif; font-size: 1.4rem; color: #dfd2bc; font-weight: 700; text-transform: uppercase;">
                 {{ social.label }}
               </a>
             </li>

@@ -352,9 +352,9 @@ onBeforeUnmount(() => {
 }
 
 .poi3dTab {
-  background: #0f2537;
-  color: #f2eee5;
-  border: 2px solid #22d39b;
+  background: #2c3a4b;
+  color: #f4f1ea;
+  border: 2px solid #dfd2bc;
   padding: 8px 16px;
   font-family: figtree, sans-serif;
   font-size: 1.3rem;
@@ -364,13 +364,13 @@ onBeforeUnmount(() => {
 }
 
 .poi3dTab.active {
-  background: #22d39b;
-  color: #091724;
+  background: #dfd2bc;
+  color: #1e2631;
 }
 
 .poi3dAllLink {
   margin-left: auto;
-  color: #22d39b;
+  color: #dfd2bc;
   font-family: figtree, sans-serif;
   font-size: 1.25rem;
   font-weight: 800;
@@ -383,7 +383,7 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: 6px;
   background: rgba(22, 23, 29, 0.88);
-  border-left: 4px solid #22d39b;
+  border-left: 4px solid #dfd2bc;
   padding: 10px 14px;
   max-width: 680px;
 }
@@ -392,12 +392,12 @@ onBeforeUnmount(() => {
   font-family: figtree, sans-serif;
   font-size: 1.35rem;
   font-weight: 800;
-  color: #f2eee5;
+  color: #f4f1ea;
   letter-spacing: 0.04em;
 }
 
 .poiPatronBanner__client a {
-  color: #22d39b;
+  color: #dfd2bc;
   text-decoration: underline;
 }
 
@@ -411,7 +411,7 @@ onBeforeUnmount(() => {
 .poiPatronBanner__git {
   font-family: figtree, sans-serif;
   font-size: 1.25rem;
-  color: #6ab0c9;
+  color: #8a9eb3;
   font-weight: 700;
 }
 
@@ -432,9 +432,9 @@ onBeforeUnmount(() => {
 }
 
 .poiReleasesBox__inner {
-  background: #f2eee5;
-  color: #12151b;
-  border-top: 6px solid #22d39b;
+  background: #f4f1ea;
+  color: #1e242c;
+  border-top: 6px solid #dfd2bc;
   padding: 28px 30px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
@@ -450,8 +450,8 @@ onBeforeUnmount(() => {
 
 .poiReleasesBox__kicker {
   display: inline-block;
-  background: #0f2537;
-  color: #22d39b;
+  background: #2c3a4b;
+  color: #dfd2bc;
   font-size: 1.15rem;
   font-weight: 900;
   letter-spacing: 0.09em;
@@ -464,12 +464,12 @@ onBeforeUnmount(() => {
   font-size: clamp(2.4rem, 3.2vw, 3.2rem);
   letter-spacing: 0.03em;
   margin: 0;
-  color: #12151b;
+  color: #1e242c;
 }
 
 .poiReleasesBox__allBtn {
-  background: #22d39b;
-  color: #12151b;
+  background: #dfd2bc;
+  color: #1e242c;
   padding: 9px 16px;
   font-weight: 800;
   font-size: 1.3rem;
@@ -492,19 +492,19 @@ onBeforeUnmount(() => {
   background: #e5dfd3;
   padding: 12px 16px;
   text-decoration: none;
-  color: #12151b;
-  border-left: 4px solid #0f2537;
+  color: #1e242c;
+  border-left: 4px solid #2c3a4b;
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
 .poiReleaseItem:hover {
   transform: translateX(4px);
-  border-left-color: #22d39b;
+  border-left-color: #dfd2bc;
 }
 
 .poiReleaseItem__tag {
-  background: #22d39b;
-  color: #12151b;
+  background: #dfd2bc;
+  color: #1e242c;
   font-weight: 900;
   font-size: 1.3rem;
   padding: 4px 10px;
@@ -524,7 +524,7 @@ onBeforeUnmount(() => {
 .poiReleaseItem__date {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #0f2537;
+  color: #2c3a4b;
 }
 
 .poiReleasesBox__empty {
@@ -535,7 +535,7 @@ onBeforeUnmount(() => {
 }
 
 .poiReleasesBox__empty a {
-  color: #0f2537;
+  color: #2c3a4b;
   font-weight: 800;
   text-decoration: underline;
 }

@@ -66,8 +66,8 @@ let updateMarkersFn = null;
 const g = mapOptionsStore.getMapOptions;
 
 const SMALL_ARROW_SVG = `<svg width="214" height="172" viewBox="0 0 214 172" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M126 142 C102 104, 88 68, 66 28" stroke="#22d39b" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 4"/>
-  <path d="M54 44 L65 24 L82 37" stroke="#22d39b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M126 142 C102 104, 88 68, 66 28" stroke="#dfd2bc" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 4"/>
+  <path d="M54 44 L65 24 L82 37" stroke="#dfd2bc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 </svg>`;
 
 const FRAGMENT_SHADER = `
@@ -105,10 +105,10 @@ void main(void) {
   vec4 base = texture2D(uTexture0, vec2(vTextureCoords.s, vTextureCoords.t));
   float lum = dot(base.rgb, vec3(0.299, 0.587, 0.114));
 
-  // Etched Prussian Navy ink ink over warm archival bone paper
-  float grain = (noise(vTextureCoords * 96.0 + uTileCoords.xy * 13.0) * 0.042);
-  vec3 ink = vec3(0.08, 0.16, 0.24);
-  vec3 paper = vec3(0.95, 0.935, 0.90);
+  // Minimal light archival bone mist over soft dusty slate-blue ink
+  float grain = (noise(vTextureCoords * 96.0 + uTileCoords.xy * 13.0) * 0.036);
+  vec3 ink = vec3(0.22, 0.27, 0.35);
+  vec3 paper = vec3(0.955, 0.945, 0.925);
   float edgeContrast = smoothstep(0.32, 0.94, lum);
   vec3 etched = mix(ink, paper, edgeContrast) + grain;
 
@@ -303,7 +303,7 @@ const drawTrailRoute = (trailItems) => {
   if (latlngs.length < 2) return;
 
   L.polyline(latlngs, {
-    color: '#0f2537',
+    color: '#2c3a4b',
     weight: 3.5,
     opacity: 0.82,
     dashArray: '8 8',

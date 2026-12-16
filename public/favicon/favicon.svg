@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
-  <rect width="180" height="180" rx="28" fill="#12151b"/>
-  <path d="M18 14 L162 18 L166 164 L14 160 Z" fill="#0f2537" opacity="0.72"/>
-  <path d="M22 22 L158 22 L158 158 L22 158 Z" fill="none" stroke="#22d39b" stroke-width="7"/>
-  <path d="M52 138 V42 H102 C121 42 132 52 132 68 C132 82 123 91 108 94 L134 138 H106 L84 96 H74 V138 H52 Z M74 60 V79 H98 C106 79 110 75 110 69.5 C110 64 106 60 98 60 H74 Z" fill="#f2eee5"/>
-  <path d="M108 94 L136 138 H114 L92 98 Z" fill="#22d39b"/>
-  <rect x="44" y="34" width="32" height="10" transform="rotate(-12 44 34)" fill="#22d39b"/>
+  <rect width="180" height="180" rx="28" fill="#1e242c"/>
+  <rect x="16" y="16" width="148" height="148" rx="18" fill="#2c3a4b" stroke="#dfd2bc" stroke-width="5"/>
+  <path d="M54 136 V44 H100 C119 44 130 54 130 69 C130 82 121 91 107 94 L132 136 H106 L85 97 H75 V136 H54 Z M75 61 V80 H97 C105 80 109 76 109 70.5 C109 65 105 61 97 61 H75 Z" fill="#f4f1ea"/>
+  <path d="M107 94 L134 136 H113 L92 98 Z" fill="#dfd2bc"/>
 </svg>
