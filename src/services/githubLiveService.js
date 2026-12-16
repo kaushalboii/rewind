@@ -3,6 +3,7 @@ import {
   PATRON_ORGANISATIONS,
   RELEASE_SNAPSHOT,
   REPO_SNAPSHOT,
+  REWIND_COMMITS_SNAPSHOT,
   SNAPSHOT_TIMESTAMP,
 } from '../data/githubSnapshot';
 
@@ -422,6 +423,7 @@ export async function syncLiveGitHub({ force = false, basePoiCount = 22 } = {}) 
 
   let liveRepos = null;
   let liveEvents = [];
+  let liveRewindCommits = null;
   let fetchedReleaseRepos = {};
   let mode = 'snapshot';
   let errorNote = '';
@@ -434,14 +436,30 @@ export async function syncLiveGitHub({ force = false, basePoiCount = 22 } = {}) 
   } catch {}
 
   try {
-    const [reposRes, eventsRes] = await Promise.all([
+    const [reposRes, eventsRes, commitsRes] = await Promise.all([
       fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=created&direction=desc&per_page=100`, {
         headers: { Accept: 'application/vnd.github+json' },
       }),
       fetch(`https://api.github.com/users/${GITHUB_USER}/events/public?per_page=40`, {
         headers: { Accept: 'application/vnd.github+json' },
       }),
+      fetch(`https://api.github.com/repos/${GITHUB_USER}/rewind/commits?per_page=40`, {
+        headers: { Accept: 'application/vnd.github+json' },
+      }),
     ]);
+
+    if (commitsRes.ok) {
+      const cArr = await commitsRes.json();
+      if (Array.isArray(cArr)) {
+        liveRewindCommits = cArr.map((c) => ({
+          sha: c.sha,
+          shortSha: c.sha.slice(0, 7),
+          date: c.commit?.author?.date || '',
+          message: (c.commit?.message || '').split('\n')[0],
+          url: c.html_url,
+        }));
+      }
+    }
 
     if (reposRes.ok) {
       const jsonRepos = await reposRes.json();
@@ -645,6 +663,12 @@ export async function syncLiveGitHub({ force = false, basePoiCount = 22 } = {}) 
     };
   });
 
+  const rewindCommits =
+    liveRewindCommits ||
+    (Array.isArray(buildFeed?.rewindCommits) && buildFeed.rewindCommits.length
+      ? buildFeed.rewindCommits
+      : REWIND_COMMITS_SNAPSHOT || []);
+
   const payload = {
     mode,
     syncedAt: mode === 'live' ? new Date().toISOString() : SNAPSHOT_TIMESTAMP,
@@ -653,6 +677,7 @@ export async function syncLiveGitHub({ force = false, basePoiCount = 22 } = {}) 
     releases,
     autoPois,
     recentEvents,
+    rewindCommits,
   };
 
   if (mode === 'live') writeCache(payload);

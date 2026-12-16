@@ -27,6 +27,7 @@ export const useGitHubStore = defineStore('github-live', {
     releases: [],
     recentEvents: [],
     autoPois: [],
+    rewindCommits: [],
   }),
   getters: {
     getReleasesForRepo: (state) => (repoName) => {
@@ -52,6 +53,7 @@ export const useGitHubStore = defineStore('github-live', {
         this.releases = res.releases;
         this.recentEvents = res.recentEvents;
         this.autoPois = res.autoPois;
+        this.rewindCommits = res.rewindCommits || [];
 
         // Merge any newly discovered GitHub POIs onto the POI store automatically
         const poiStore = usePointOfInterestStore();

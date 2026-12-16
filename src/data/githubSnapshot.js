@@ -2252,3 +2252,62 @@ export const RELEASE_SNAPSHOT = [
     "isPrivateRepo": false
   }
 ];
+
+export const REWIND_COMMITS_SNAPSHOT = [
+  {
+    "sha": "bf23b17741c94a8bf7e2f4ee09c3bb72541bc61ebc25feb7fbfded76f8fb574b",
+    "shortSha": "bf23b17",
+    "date": "2026-12-16T11:55:07+05:30",
+    "message": "fix: align trails thumbnail index & non-clipping cards, rename track properly to Wildarion Technologies",
+    "url": "https://github.com/kaushalboii/rewind/commit/bf23b17741c94a8bf7e2f4ee09c3bb72541bc61ebc25feb7fbfded76f8fb574b"
+  },
+  {
+    "sha": "d26266f3f5d40e75917198093a6f1d84ac1d218846c65457a60438679fb45d74",
+    "shortSha": "d26266f",
+    "date": "2026-12-16T11:49:48+05:30",
+    "message": "fix: replace translated black hover overlay with full-viewport map focus filter and clean subtitle pill",
+    "url": "https://github.com/kaushalboii/rewind/commit/d26266f3f5d40e75917198093a6f1d84ac1d218846c65457a60438679fb45d74"
+  },
+  {
+    "sha": "d1581789a6f884962ab6aa2d331c734bc8cd54fa5dff91beb117449be078ed2b",
+    "shortSha": "d158178",
+    "date": "2026-12-16T11:37:39+05:30",
+    "message": "style: apply minimal Moonlight Slate & Champagne-Mist palette preserving authentic media",
+    "url": "https://github.com/kaushalboii/rewind/commit/d1581789a6f884962ab6aa2d331c734bc8cd54fa5dff91beb117449be078ed2b"
+  },
+  {
+    "sha": "a1844a08b82d33fd78debf05cec80d3c1e33fa517cd8fb5473c322e17298eb61",
+    "shortSha": "a1844a0",
+    "date": "2026-12-16T11:29:25+05:30",
+    "message": "feat: switch palette to Emerald-Jade & Navy, add portrait in About, fix intro reveal & video, add interactive 3D Live Web showcase",
+    "url": "https://github.com/kaushalboii/rewind/commit/a1844a08b82d33fd78debf05cec80d3c1e33fa517cd8fb5473c322e17298eb61"
+  },
+  {
+    "sha": "69aef9c7eccf9bb5c4db7ad163dea274620b06f8120fc2be5ce17c517bcbbeef",
+    "shortSha": "69aef9c",
+    "date": "2026-12-16T11:04:12+05:30",
+    "message": "feat: customize REWIND India corridor (Chennai-Vellore-Bengaluru), R favicon, client attributions, live GitHub repo & releases radar",
+    "url": "https://github.com/kaushalboii/rewind/commit/69aef9c7eccf9bb5c4db7ad163dea274620b06f8120fc2be5ce17c517bcbbeef"
+  },
+  {
+    "sha": "a13356cdc5aa36bc440debece7de24f51416e2b7977085b2eb45c0cc26de554a",
+    "shortSha": "a13356c",
+    "date": "2026-12-16T10:30:45+05:30",
+    "message": "ci: clone sha256 repository directly for Pages build",
+    "url": "https://github.com/kaushalboii/rewind/commit/a13356cdc5aa36bc440debece7de24f51416e2b7977085b2eb45c0cc26de554a"
+  },
+  {
+    "sha": "3dc45a1e6cc9ac4e4d7f880c3d8b197cbe13aa07831bee62c12cedc6de02c62c",
+    "shortSha": "3dc45a1",
+    "date": "2026-12-16T10:28:50+05:30",
+    "message": "ci: set explicit ref and full fetch depth for checkout",
+    "url": "https://github.com/kaushalboii/rewind/commit/3dc45a1e6cc9ac4e4d7f880c3d8b197cbe13aa07831bee62c12cedc6de02c62c"
+  },
+  {
+    "sha": "ff6a45408a7b464abd3a65b604e52201a496372d4d2ffd1fbe38183ab3b316bb",
+    "shortSha": "ff6a454",
+    "date": "2026-12-16T10:18:33+05:30",
+    "message": "feat: build REWIND interactive spatial portfolio for M Kaushal Maran",
+    "url": "https://github.com/kaushalboii/rewind/commit/ff6a45408a7b464abd3a65b604e52201a496372d4d2ffd1fbe38183ab3b316bb"
+  }
+];

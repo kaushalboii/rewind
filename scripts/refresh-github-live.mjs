@@ -1,4 +1,4 @@
-// Fetches public repos & releases for kaushalboii during CI deploy (using GITHUB_TOKEN)
+// Fetches public repos, releases, and rewind commits during CI deploy (using GITHUB_TOKEN)
 // so GitHub Pages always ships an up-to-date ./live-github.json fallback alongside client-side live sync.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,14 +12,17 @@ const headers = {
 
 async function run() {
   try {
-    const res = await fetch(`https://api.github.com/users/${USER}/repos?sort=created&direction=desc&per_page=100`, {
-      headers,
-    });
-    if (!res.ok) {
-      console.log(`Skipping live-github.json refresh (HTTP ${res.status})`);
+    const [reposRes, commitsRes] = await Promise.all([
+      fetch(`https://api.github.com/users/${USER}/repos?sort=created&direction=desc&per_page=100`, { headers }),
+      fetch(`https://api.github.com/repos/${USER}/rewind/commits?per_page=50`, { headers }),
+    ]);
+
+    if (!reposRes.ok) {
+      console.log(`Skipping live-github.json refresh (HTTP ${reposRes.status})`);
       return;
     }
-    const rawRepos = await res.json();
+
+    const rawRepos = await reposRes.json();
     const repos = rawRepos.map((r) => ({
       name: r.name,
       description: r.description || '',
@@ -34,11 +37,24 @@ async function run() {
       topics: r.topics || [],
     }));
 
-    // Query releases for top active repos + any new repos
-    const candidates = repos.filter((r) => !r.isFork).slice(0, 22);
+    let rewindCommits = [];
+    if (commitsRes.ok) {
+      const rawCommits = await commitsRes.json();
+      if (Array.isArray(rawCommits)) {
+        rewindCommits = rawCommits.map((c) => ({
+          sha: c.sha,
+          shortSha: c.sha.slice(0, 7),
+          date: c.commit?.author?.date || '',
+          message: (c.commit?.message || '').split('\n')[0],
+          url: c.html_url,
+        }));
+      }
+    }
+
+    const candidates = repos.filter((r) => !r.isFork).slice(0, 30);
     const releases = [];
     for (const r of candidates) {
-      const rr = await fetch(`https://api.github.com/repos/${USER}/${r.name}/releases?per_page=8`, { headers });
+      const rr = await fetch(`https://api.github.com/repos/${USER}/${r.name}/releases?per_page=30`, { headers });
       if (!rr.ok) continue;
       const arr = await rr.json();
       if (!Array.isArray(arr)) continue;
@@ -49,7 +65,7 @@ async function run() {
           name: x.name || x.tag_name,
           publishedAt: x.published_at || x.created_at,
           url: x.html_url,
-          notes: (x.body || '').trim().slice(0, 360),
+          notes: (x.body || '').trim().slice(0, 480),
           isPrivateRepo: false,
         });
       }
@@ -58,9 +74,9 @@ async function run() {
     const outPath = path.join(process.cwd(), 'public', 'live-github.json');
     fs.writeFileSync(
       outPath,
-      JSON.stringify({ refreshedAt: new Date().toISOString(), repos, releases }, null, 2)
+      JSON.stringify({ refreshedAt: new Date().toISOString(), repos, releases, rewindCommits }, null, 2)
     );
-    console.log(`Updated ${outPath}: ${repos.length} repos, ${releases.length} releases`);
+    console.log(`Updated ${outPath}: ${repos.length} repos, ${releases.length} releases, ${rewindCommits.length} commits`);
   } catch (err) {
     console.log('Could not refresh live-github.json:', err.message);
   }

@@ -27,26 +27,6 @@
       <NavDrawer />
       <ControlsPanel :is-tuto-opened="showTutorial" />
       <router-view />
-      <div v-if="route.fullPath === '/' && !showTutorial" class="indiaHudBar">
-        <div class="indiaHudBar__clients">
-          <button
-            v-for="cf in clientFilters"
-            :key="cf.id"
-            class="indiaHudBar__pill"
-            :class="{ active: poiStore.activeClientFilter === cf.id }"
-            @click="poiStore.filterByClient(cf.id)"
-          >
-            {{ cf.label }}
-          </button>
-        </div>
-        <router-link to="/live-3d" class="indiaHudBar__gitLink indiaHudBar__live3d">
-          3D LIVE WEB
-        </router-link>
-        <router-link to="/releases" class="indiaHudBar__gitLink">
-          <span class="dot" :class="{ live: githubStore.mode === 'live' }" />
-          GIT ({{ githubStore.repos.length || 69 }}) · {{ githubStore.releases.length || 74 }} RELEASES
-        </router-link>
-      </div>
       <TrailsListCta v-if="!isLocationDetail" :is-tuto-opened="showTutorial" />
     </div>
 
@@ -79,15 +59,6 @@ const mapOptionsStore = useMapOptionsStore();
 const trailsStore = useTrailsListStore();
 const utils = useUtilsStore();
 const githubStore = useGitHubStore();
-
-const clientFilters = [
-  { id: 'all', label: 'ALL INDIA' },
-  { id: 'vianasoft', label: 'VIANASOFT' },
-  { id: 'simats', label: 'SIMATS' },
-  { id: 'redback', label: 'REDBACK' },
-  { id: 'wildarion', label: 'WILDARION' },
-  { id: 'self', label: 'PERSONAL' },
-];
 
 const dataLoaded = ref(false);
 const introClosed = ref(false);

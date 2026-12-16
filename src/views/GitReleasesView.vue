@@ -158,7 +158,26 @@
         </div>
       </section>
 
-      <!-- TAB 3: LIVE ACTIVITY STREAM -->
+      <!-- TAB 3: REWIND COMMITS -->
+      <section v-else-if="activeTab === 'commits'" class="gitReleasesPage__section">
+        <h2 class="secTitle">REWIND REPOSITORY COMMITS ({{ githubStore.rewindCommits.length }})</h2>
+        <div class="releaseGrid">
+          <article v-for="c in githubStore.rewindCommits" :key="c.sha" class="releaseCard">
+            <div class="releaseCard__top">
+              <span class="tagPill">{{ c.shortSha }}</span>
+              <span class="cityPill">kaushalboii/rewind</span>
+              <span class="dateText">{{ formatDate(c.date) }}</span>
+            </div>
+            <h3>{{ c.message }}</h3>
+            <p class="patronRow">Commit SHA: <code>{{ c.sha.slice(0, 16) }}…</code></p>
+            <div class="cardActions">
+              <a :href="c.url" target="_blank" rel="noopener" class="actionLink">VIEW COMMIT DIFF ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 4: LIVE ACTIVITY STREAM -->
       <section v-else class="gitReleasesPage__section">
         <h2 class="secTitle">RECENT LIVE GITHUB ACTIVITY</h2>
         <div v-if="!githubStore.recentEvents.length" class="emptyState">
@@ -198,6 +217,7 @@ const showCoursework = ref(false);
 
 const viewTabs = [
   { id: 'releases', label: 'Published Releases' },
+  { id: 'commits', label: 'REWIND Commit History' },
   { id: 'repos', label: 'All Live GitHub Repos' },
   { id: 'events', label: 'Live Push & Create Feed' },
 ];
