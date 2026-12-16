@@ -19,11 +19,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 0
+      - name: Checkout SHA-256 repository
+        run: |
+          git clone --branch main --depth 1 https://github.com/${{ github.repository }}.git .
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
