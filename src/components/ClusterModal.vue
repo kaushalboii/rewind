@@ -33,7 +33,7 @@
         >
           <div class="clusterPois__content__body__item__pola" :style="{ transform: `rotate(${getRot(poi.uid)}deg)` }">
             <img
-              :src="`./assets/images/map/pola_l_${poi.uid === favoriteUid ? 'fav' : getPolaNum(poi.uid)}.avif`"
+              :src="`./assets/images/map/pola_l_${poi.uid === favoriteUid ? 'fav.png' : `${getPolaNum(poi.uid)}.avif`}`"
               alt=""
             />
             <img :src="poi.thumbnail" alt="" style="width: 120px; height: 120px; object-fit: cover;" />

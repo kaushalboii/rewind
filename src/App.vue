@@ -27,6 +27,23 @@
       <NavDrawer />
       <ControlsPanel :is-tuto-opened="showTutorial" />
       <router-view />
+      <div v-if="route.fullPath === '/' && !showTutorial" class="indiaHudBar">
+        <div class="indiaHudBar__clients">
+          <button
+            v-for="cf in clientFilters"
+            :key="cf.id"
+            class="indiaHudBar__pill"
+            :class="{ active: poiStore.activeClientFilter === cf.id }"
+            @click="poiStore.filterByClient(cf.id)"
+          >
+            {{ cf.label }}
+          </button>
+        </div>
+        <router-link to="/releases" class="indiaHudBar__gitLink">
+          <span class="dot" :class="{ live: githubStore.mode === 'live' }" />
+          GIT ({{ githubStore.repos.length || 69 }}) · {{ githubStore.releases.length || 74 }} RELEASES
+        </router-link>
+      </div>
       <TrailsListCta v-if="!isLocationDetail" :is-tuto-opened="showTutorial" />
     </div>
 
@@ -49,7 +66,7 @@ import NavDrawer from './components/NavDrawer.vue';
 import ControlsPanel from './components/ControlsPanel.vue';
 import TrailsListCta from './components/TrailsListCta.vue';
 import InteractiveMap from './components/InteractiveMap.vue';
-import { useMapOptionsStore, usePointOfInterestStore, useTrailsListStore, useUtilsStore } from './stores';
+import { useMapOptionsStore, usePointOfInterestStore, useTrailsListStore, useUtilsStore, useGitHubStore } from './stores';
 import { sm } from './utils/soundManager';
 
 const route = useRoute();
@@ -58,6 +75,16 @@ const poiStore = usePointOfInterestStore();
 const mapOptionsStore = useMapOptionsStore();
 const trailsStore = useTrailsListStore();
 const utils = useUtilsStore();
+const githubStore = useGitHubStore();
+
+const clientFilters = [
+  { id: 'all', label: 'ALL INDIA' },
+  { id: 'vianasoft', label: 'VIANASOFT' },
+  { id: 'simats', label: 'SIMATS' },
+  { id: 'redback', label: 'REDBACK' },
+  { id: 'wildarion', label: 'WILDARION' },
+  { id: 'self', label: 'PERSONAL' },
+];
 
 const dataLoaded = ref(false);
 const introClosed = ref(false);
@@ -187,6 +214,7 @@ onMounted(async () => {
     trailsStore.fetchTrailsList(),
   ]);
   dataLoaded.value = true;
+  githubStore.sync();
 
   sm.load();
   updateVh();
@@ -205,3 +233,98 @@ onBeforeUnmount(() => {
   lenis?.destroy();
 });
 </script>
+
+<style>
+.indiaHudBar {
+  position: fixed;
+  bottom: 22px;
+  right: 96px;
+  z-index: 65;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  max-width: min(62vw, 700px);
+  pointer-events: none;
+}
+
+.indiaHudBar__clients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.indiaHudBar__pill {
+  background: rgba(22, 23, 29, 0.9);
+  color: #f1ece2;
+  border: 1px solid #354b59;
+  font-family: figtree, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 7px 11px;
+  cursor: pointer;
+  transform: rotate(-1deg);
+  transition: all 0.18s ease;
+}
+
+.indiaHudBar__pill:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+.indiaHudBar__pill:hover,
+.indiaHudBar__pill.active {
+  background: #ff5c35;
+  color: #16171d;
+  border-color: #ff5c35;
+  transform: rotate(0deg) scale(1.04);
+}
+
+.indiaHudBar__gitLink {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #183b4a;
+  color: #f1ece2;
+  border: 2px solid #ff5c35;
+  padding: 7px 14px;
+  font-family: figtree, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transform: rotate(1deg);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.indiaHudBar__gitLink:hover {
+  background: #ff5c35;
+  color: #16171d;
+  transform: rotate(0deg) scale(1.04);
+}
+
+.indiaHudBar__gitLink .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff5c35;
+}
+
+.indiaHudBar__gitLink .dot.live {
+  background: #3fe094;
+}
+
+@media (max-width: 830px) {
+  .indiaHudBar {
+    bottom: 84px;
+    left: 14px;
+    right: 14px;
+    max-width: none;
+    justify-content: flex-start;
+  }
+}
+</style>

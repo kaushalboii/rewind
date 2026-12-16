@@ -22,6 +22,17 @@
               <hr v-if="poi.postal_address && distanceKm" />
               <span v-if="distanceKm">{{ distanceKm }} {{ $t('distance') }}</span>
             </h4>
+            <div v-if="poi.client || poi.purpose" class="poiPatronBanner">
+              <span v-if="poi.client" class="poiPatronBanner__client">
+                BUILT FOR:
+                <a :href="poi.client.url" target="_blank" rel="noopener">{{ poi.client.name }}</a>
+                <em>({{ poi.client.city }})</em>
+              </span>
+              <span v-if="repoMeta" class="poiPatronBanner__git">
+                GitHub: <strong>{{ poi.repoName }}</strong> · {{ repoMeta.stars }}★ · Updated {{ formatShortDate(repoMeta.pushedAt) }}
+              </span>
+              <p v-if="poi.purpose" class="poiPatronBanner__purpose">{{ poi.purpose }}</p>
+            </div>
           </div>
           <LottieDelay>
             <LottiePlayer
@@ -40,6 +51,12 @@
             v-if="poi.externalUrl"
             :title="$t('cta.direction')"
             :url="poi.externalUrl"
+            target="_blank"
+          />
+          <CtaButton
+            v-if="poi.repoUrl && poi.repoUrl !== poi.externalUrl"
+            title="source / partner"
+            :url="poi.repoUrl"
             target="_blank"
           />
           <CtaButton
@@ -94,6 +111,40 @@
         />
       </template>
 
+      <section v-if="poi.repoName || poiReleases.length" class="poiReleasesBox">
+        <div class="poiReleasesBox__inner">
+          <div class="poiReleasesBox__head">
+            <div>
+              <span class="poiReleasesBox__kicker">LIVE GIT &amp; CHANGELOGS</span>
+              <h2>{{ poi.repoName }} — Releases &amp; Shipped Updates</h2>
+            </div>
+            <router-link to="/releases" class="poiReleasesBox__allBtn">OPEN FULL GIT RADAR →</router-link>
+          </div>
+
+          <div v-if="poiReleases.length" class="poiReleasesBox__list">
+            <a
+              v-for="rel in poiReleases.slice(0, 6)"
+              :key="rel.tagName"
+              :href="rel.url"
+              target="_blank"
+              rel="noopener"
+              class="poiReleaseItem"
+            >
+              <span class="poiReleaseItem__tag">{{ rel.tagName }}</span>
+              <div class="poiReleaseItem__body">
+                <strong>{{ rel.name || rel.tagName }}</strong>
+                <p v-if="rel.notes">{{ cleanNotes(rel.notes) }}</p>
+              </div>
+              <span class="poiReleaseItem__date">{{ formatShortDate(rel.publishedAt) }} ↗</span>
+            </a>
+          </div>
+          <p v-else class="poiReleasesBox__empty">
+            Tracked live under <strong>{{ poi.client?.name }}</strong> ({{ poi.city || 'India' }}). No public tagged GitHub releases yet — pushed updates stream in the
+            <router-link to="/releases">Git Radar &amp; Releases tracker</router-link>.
+          </p>
+        </div>
+      </section>
+
       <RelatedPoi :location-key="displayIndex" />
       <SiteFooter />
     </div>
@@ -117,7 +168,7 @@ import TextImageSlice from '../components/TextImageSlice.vue';
 import CarouselSlice from '../components/CarouselSlice.vue';
 import RelatedPoi from '../components/RelatedPoi.vue';
 import SiteFooter from '../components/SiteFooter.vue';
-import { usePointOfInterestStore, useTrailsListStore, useUtilsStore } from '../stores';
+import { usePointOfInterestStore, useTrailsListStore, useUtilsStore, useGitHubStore } from '../stores';
 import TraitGribouillis from '../assets/lotties/TraitGribouillis.json';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -127,7 +178,27 @@ const router = useRouter();
 const poiStore = usePointOfInterestStore();
 const trailsStore = useTrailsListStore();
 const utils = useUtilsStore();
+const githubStore = useGitHubStore();
 const mapActions = inject('mapActions');
+
+const repoMeta = computed(() => (poi.value?.repoName ? githubStore.getRepoByName(poi.value.repoName) : null));
+const poiReleases = computed(() => (poi.value?.repoName ? githubStore.getReleasesForRepo(poi.value.repoName) : []));
+const formatShortDate = (iso) => {
+  if (!iso) return '-';
+  try {
+    return new Date(iso).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' });
+  } catch {
+    return String(iso).slice(0, 10);
+  }
+};
+const cleanNotes = (text) =>
+  String(text || '')
+    .replace(/```[a-z]*\n?/gi, '')
+    .replace(/```/g, '')
+    .replace(/^#{1,4}\s*/gm, '')
+    .replace(/\*\*/g, '')
+    .replace(/`/g, '')
+    .trim();
 
 const el = ref(null);
 const locationPage = ref(null);
@@ -192,6 +263,9 @@ const setupPage = () => {
   mapActions?.getDistanceBetweenPoints?.(poi.value.coordinates).then((d) => {
     distanceKm.value = d;
   });
+  if (poi.value.repoName) {
+    githubStore.ensureRepoReleases(poi.value.repoName);
+  }
   nextTick(() => {
     document.querySelectorAll('.locationPage .slice').forEach((sliceEl) => {
       const next = sliceEl.nextElementSibling;
@@ -218,3 +292,175 @@ onBeforeUnmount(() => {
   headAnim?.kill();
 });
 </script>
+
+<style scoped>
+.poiPatronBanner {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: rgba(22, 23, 29, 0.88);
+  border-left: 4px solid #ff5c35;
+  padding: 10px 14px;
+  max-width: 680px;
+}
+
+.poiPatronBanner__client {
+  font-family: figtree, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #f1ece2;
+  letter-spacing: 0.04em;
+}
+
+.poiPatronBanner__client a {
+  color: #ff5c35;
+  text-decoration: underline;
+}
+
+.poiPatronBanner__client em {
+  font-style: normal;
+  color: #c4cdd1;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.poiPatronBanner__git {
+  font-family: figtree, sans-serif;
+  font-size: 1.25rem;
+  color: #5592a6;
+  font-weight: 700;
+}
+
+.poiPatronBanner__purpose {
+  font-family: figtree, sans-serif;
+  font-size: 1.35rem;
+  color: #e4ded3;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.poiReleasesBox {
+  position: relative;
+  z-index: 5;
+  margin: 70px auto 30px;
+  max-width: 1060px;
+  padding: 0 24px;
+}
+
+.poiReleasesBox__inner {
+  background: #f1ece2;
+  color: #16171d;
+  border-top: 6px solid #ff5c35;
+  padding: 28px 30px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.poiReleasesBox__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.poiReleasesBox__kicker {
+  display: inline-block;
+  background: #183b4a;
+  color: #ff5c35;
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  padding: 4px 10px;
+  margin-bottom: 6px;
+}
+
+.poiReleasesBox__head h2 {
+  font-family: nirvana, figtree, sans-serif;
+  font-size: clamp(2.4rem, 3.2vw, 3.2rem);
+  letter-spacing: 0.03em;
+  margin: 0;
+  color: #16171d;
+}
+
+.poiReleasesBox__allBtn {
+  background: #ff5c35;
+  color: #16171d;
+  padding: 9px 16px;
+  font-weight: 800;
+  font-size: 1.3rem;
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  transform: rotate(-1deg);
+}
+
+.poiReleasesBox__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.poiReleaseItem {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  background: #e5dfd3;
+  padding: 12px 16px;
+  text-decoration: none;
+  color: #16171d;
+  border-left: 4px solid #183b4a;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.poiReleaseItem:hover {
+  transform: translateX(4px);
+  border-left-color: #ff5c35;
+}
+
+.poiReleaseItem__tag {
+  background: #ff5c35;
+  color: #16171d;
+  font-weight: 900;
+  font-size: 1.3rem;
+  padding: 4px 10px;
+}
+
+.poiReleaseItem__body strong {
+  font-size: 1.5rem;
+  display: block;
+}
+
+.poiReleaseItem__body p {
+  font-size: 1.3rem;
+  color: #353b45;
+  margin: 4px 0 0;
+}
+
+.poiReleaseItem__date {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #183b4a;
+}
+
+.poiReleasesBox__empty {
+  font-size: 1.45rem;
+  line-height: 1.5;
+  color: #272b33;
+  margin: 0;
+}
+
+.poiReleasesBox__empty a {
+  color: #183b4a;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+@media (max-width: 680px) {
+  .poiReleaseItem {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+</style>

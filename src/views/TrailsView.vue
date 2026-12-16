@@ -129,7 +129,7 @@ const mappedTrails = computed(() =>
 );
 
 const getRippedUrl = (n) => {
-  const ext = n === 2 || n === 4 ? 'png' : 'avif';
+  const ext = n >= 2 && n <= 5 ? 'png' : 'avif';
   return `./assets/images/trailCard/ripped-paper-${n}.${ext}`;
 };
 

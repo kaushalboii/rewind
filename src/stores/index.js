@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import { MAP_OPTIONS, POINTS_OF_INTEREST, TRAILS_PAGE } from '../data/rewindData';
+import { syncLiveGitHub, fetchSingleRepoReleases } from '../services/githubLiveService';
 
 export const useMapOptionsStore = defineStore('map-options', {
   state: () => ({
@@ -16,34 +17,115 @@ export const useMapOptionsStore = defineStore('map-options', {
   },
 });
 
+export const useGitHubStore = defineStore('github-live', {
+  state: () => ({
+    mode: 'snapshot',
+    syncedAt: null,
+    syncing: false,
+    errorNote: '',
+    repos: [],
+    releases: [],
+    recentEvents: [],
+    autoPois: [],
+  }),
+  getters: {
+    getReleasesForRepo: (state) => (repoName) => {
+      if (!repoName) return [];
+      return state.releases.filter((r) => r.repo.toLowerCase() === repoName.toLowerCase());
+    },
+    getRepoByName: (state) => (repoName) => {
+      if (!repoName) return null;
+      return state.repos.find((r) => r.name.toLowerCase() === repoName.toLowerCase()) || null;
+    },
+    getNewReposCount: (state) => state.repos.filter((r) => r.isDiscoveredLive).length,
+  },
+  actions: {
+    async sync({ force = false } = {}) {
+      if (this.syncing) return;
+      this.syncing = true;
+      try {
+        const res = await syncLiveGitHub({ force, basePoiCount: POINTS_OF_INTEREST.length });
+        this.mode = res.mode;
+        this.syncedAt = res.syncedAt;
+        this.errorNote = res.errorNote || '';
+        this.repos = res.repos;
+        this.releases = res.releases;
+        this.recentEvents = res.recentEvents;
+        this.autoPois = res.autoPois;
+
+        // Merge any newly discovered GitHub POIs onto the POI store automatically
+        const poiStore = usePointOfInterestStore();
+        poiStore.mergeAutoDiscoveredPois(res.autoPois);
+      } finally {
+        this.syncing = false;
+      }
+    },
+    async ensureRepoReleases(repoName) {
+      if (!repoName) return [];
+      const existing = this.getReleasesForRepo(repoName);
+      if (existing.length > 0 && this.mode === 'live') return existing;
+      const fetched = await fetchSingleRepoReleases(repoName);
+      if (fetched.length) {
+        const existingKeys = new Set(this.releases.map((x) => `${x.repo}::${x.tagName}`));
+        for (const rel of fetched) {
+          const k = `${rel.repo}::${rel.tagName}`;
+          if (!existingKeys.has(k)) {
+            this.releases.push(rel);
+          }
+        }
+        this.releases.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+      }
+      return this.getReleasesForRepo(repoName);
+    },
+  },
+});
+
 export const usePointOfInterestStore = defineStore('points-of-interest', {
   state: () => ({
     pointsOfInterest: [],
     activePointsOfInterest: [],
+    activeClientFilter: 'all',
     locationsSeoMeta: {
       meta_title: 'Stop Archive | REWIND — M Kaushal Maran',
-      meta_description: 'Alphabetical archive of all 18 engineering stops and shipped apps by M Kaushal Maran.',
+      meta_description:
+        'Alphabetical archive of shipped engineering stops, live GitHub builds, and client platforms across Chennai, Vellore & Bengaluru.',
     },
   }),
   actions: {
     async fetchPointsOfInterest() {
-      this.pointsOfInterest = POINTS_OF_INTEREST;
-      this.activePointsOfInterest = POINTS_OF_INTEREST;
+      this.pointsOfInterest = [...POINTS_OF_INTEREST];
+      this.activePointsOfInterest = [...POINTS_OF_INTEREST];
       return this.pointsOfInterest;
+    },
+    mergeAutoDiscoveredPois(autoPois = []) {
+      const existingUids = new Set(this.pointsOfInterest.map((p) => p.uid));
+      const newOnes = autoPois.filter((p) => !existingUids.has(p.uid));
+      if (!newOnes.length) return;
+      this.pointsOfInterest = [...this.pointsOfInterest, ...newOnes];
+      if (this.activeClientFilter === 'all') {
+        this.activePointsOfInterest = [...this.pointsOfInterest];
+      }
     },
     setActivePointOfInterest(uids) {
       this.activePointsOfInterest = this.pointsOfInterest.filter((p) => uids.includes(p.uid));
     },
+    filterByClient(clientId = 'all') {
+      this.activeClientFilter = clientId;
+      if (clientId === 'all') {
+        this.activePointsOfInterest = [...this.pointsOfInterest];
+      } else {
+        this.activePointsOfInterest = this.pointsOfInterest.filter((p) => p.client?.id === clientId);
+      }
+    },
     resetActivePointsOfInterest() {
-      this.activePointsOfInterest = this.pointsOfInterest;
+      this.filterByClient(this.activeClientFilter || 'all');
     },
   },
   getters: {
     getAllPointsOfInterest: (state) => state.pointsOfInterest,
     getSinglePointOfInterest: (state) => (uid) =>
-      (state.activePointsOfInterest.length ? state.activePointsOfInterest : state.pointsOfInterest).find(
-        (p) => p.uid === uid
-      ),
+      state.pointsOfInterest.find((p) => p.uid === uid) ||
+      state.activePointsOfInterest.find((p) => p.uid === uid),
     getActivePointsOfInterest: (state) => state.activePointsOfInterest,
   },
 });

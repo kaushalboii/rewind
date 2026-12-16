@@ -66,8 +66,8 @@ let updateMarkersFn = null;
 const g = mapOptionsStore.getMapOptions;
 
 const SMALL_ARROW_SVG = `<svg width="214" height="172" viewBox="0 0 214 172" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M126 142 C102 104, 88 68, 66 28" stroke="#FFD125" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 4"/>
-  <path d="M54 44 L65 24 L82 37" stroke="#FFD125" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M126 142 C102 104, 88 68, 66 28" stroke="#FF5C35" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 4"/>
+  <path d="M54 44 L65 24 L82 37" stroke="#FF5C35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 </svg>`;
 
 const FRAGMENT_SHADER = `
@@ -105,10 +105,10 @@ void main(void) {
   vec4 base = texture2D(uTexture0, vec2(vTextureCoords.s, vTextureCoords.t));
   float lum = dot(base.rgb, vec3(0.299, 0.587, 0.114));
 
-  // Vintage etched archival paper tone (#e8e4da paper, #474f32 olive-charcoal ink)
+  // Vintage etched archival slate-teal ink over warm newsprint paper
   float grain = (noise(vTextureCoords * 96.0 + uTileCoords.xy * 13.0) * 0.045);
-  vec3 ink = vec3(0.24, 0.27, 0.19);
-  vec3 paper = vec3(0.915, 0.898, 0.855);
+  vec3 ink = vec3(0.11, 0.21, 0.27);
+  vec3 paper = vec3(0.945, 0.922, 0.875);
   float edgeContrast = smoothstep(0.32, 0.94, lum);
   vec3 etched = mix(ink, paper, edgeContrast) + grain;
 
@@ -171,7 +171,7 @@ const buildPolaroidHtml = (uid, title, thumbUrl, polaIndex, rotation, tx, ty, sm
       </div>
       <div class="customIcon__inner" style="transform: rotate(${rotation}deg) translate(${tx}px, ${ty}px);">
         <img class="customIcon__inner__thumbnail" src="${thumbUrl}" alt="${title}" />
-        <img class="customIcon__inner__pola" src="./assets/images/map/pola_l_${polaIndex}.avif" alt="" />
+        <img class="customIcon__inner__pola" src="./assets/images/map/pola_l_${polaIndex}.${polaIndex === 'fav' ? 'png' : 'avif'}" alt="" />
         <div class="customIcon__inner__title">${wordDivs}</div>
       </div>
     </div>
@@ -303,9 +303,9 @@ const drawTrailRoute = (trailItems) => {
   if (latlngs.length < 2) return;
 
   L.polyline(latlngs, {
-    color: '#545e34',
+    color: '#183b4a',
     weight: 3.5,
-    opacity: 0.78,
+    opacity: 0.82,
     dashArray: '8 8',
   }).addTo(trailPolylineGroup);
 
@@ -502,7 +502,7 @@ const initMap = () => {
   }
 
   clusterGroup = L.markerClusterGroup({
-    maxClusterRadius: 115,
+    maxClusterRadius: 46,
     spiderfyDistanceMultiplier: 2,
     showCoverageOnHover: false,
     iconCreateFunction(cluster) {
@@ -579,6 +579,17 @@ watch(
   { immediate: true }
 );
 
+// Re-render markers whenever active POIs change (live GitHub discovery or client filter)
+watch(
+  () => (poiStore.getActivePointsOfInterest || []).map((p) => p.uid).join(','),
+  () => {
+    pois.value = poiStore.getActivePointsOfInterest || [];
+    if (mapInstance && clusterGroup && !route.params.trail_id && !route.params.location_id) {
+      renderMarkers();
+    }
+  }
+);
+
 onMounted(() => {
   initMap();
 
@@ -590,7 +601,7 @@ onMounted(() => {
       if (!mapInstance) return;
       gsap.set('#map', { scale: 0.85 });
       const cards = Array.from(document.querySelectorAll('.customIcon')).sort(() => Math.random() - 0.5);
-      const fav = cards.find((el) => el.classList.contains('customIcon--clean-your-mac'));
+      const fav = cards.find((el) => el.classList.contains('customIcon--viana-360'));
       if (fav) {
         cards.splice(cards.indexOf(fav), 1);
         cards.unshift(fav);

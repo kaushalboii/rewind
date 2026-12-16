@@ -27,8 +27,8 @@ defineProps({
 }
 .carouselHeadLabel p {
   display: inline-block;
-  background-color: #203711;
-  color: #ffd125;
+  background-color: #183b4a;
+  color: #ff5c35;
   font-family: special-elite, sans-serif;
   font-size: 2.2rem;
   padding: 0.8rem 2rem;
