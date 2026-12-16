@@ -65,9 +65,9 @@
             {{ item.name }}
           </p>
           <p class="TrailChildPage__list__items__link__trailTitle">
-            {{ item.number.length }} tracks - {{ item.duration }}
+            {{ item.number.length }} stops · {{ item.duration }}
           </p>
-          <p class="TrailChildPage__list__items__link__trailInfo">
+          <p class="TrailChildPage__list__items__link__trailInfo TrailChildPage__list__items__link__trailDescription">
             {{ item.description }}
           </p>
           <CtaButton
@@ -137,14 +137,13 @@ const setThumbnail = (trail) => {
   if (!trail) return;
   const idx = trails.value.findIndex((t) => t.primary.trail_url === trail.uid);
   if (idx === -1) return;
-  gsap.to('.thm', { y: window.innerHeight * -(idx + 1), duration: 0.76, ease: 'back.inOut(1)' });
+  gsap.to('.thm', { y: window.innerHeight * -idx, duration: 0.68, ease: 'power3.inOut' });
 };
 
 const onCardHover = (trail, force = false) => {
   if (force) {
     allowCardHover.value = true;
     hoveredUid.value = null;
-    gsap.to('.TrailChildPage__list__items__link', { height: 'auto', duration: 0.2 });
     gsap.to('.TrailChildPage__list__items__link__trailCta', { opacity: 0, duration: 0.1 });
   }
   if (hoveredUid.value === trail?.uid || isMobile.value || !trail || !allowCardHover.value) return;
@@ -155,10 +154,8 @@ const onCardHover = (trail, force = false) => {
   hoveredUid.value = trail ? trail.uid : null;
   const card = trail ? document.querySelector(`#trailCard-${trail.uid}`) : null;
   if (card) {
-    gsap.to('.TrailChildPage__list__items__link', { height: 'auto', duration: 0.2 });
     gsap.to('.TrailChildPage__list__items__link__trailCta', { opacity: 0, duration: 0.1 });
-    gsap.to(card, { height: 91, duration: 0.2 });
-    gsap.to(card.querySelector('.TrailChildPage__list__items__link__trailCta'), { opacity: 1, duration: 0.1 });
+    gsap.to(card.querySelector('.TrailChildPage__list__items__link__trailCta'), { opacity: 1, duration: 0.16 });
   }
 };
 

@@ -170,8 +170,8 @@ export const POINTS_OF_INTEREST = [
   {
     uid: 'vstay-vstudy',
     location_key: 4,
-    page_title: 'Viana Stay & VStudy',
-    title: 'Viana Stay & VStudy',
+    page_title: 'VStay & VStudy',
+    title: 'VStay & VStudy',
     sub_title: 'Vianasoft Tech · Hostel & Study',
     postal_address: 'Vianasoft · Thandalam / Poonamallee, Chennai',
     city: 'Chennai, Tamil Nadu',
@@ -392,7 +392,7 @@ export const POINTS_OF_INTEREST = [
     location_key: 9,
     page_title: 'Wildarion Technologies',
     title: 'Wildarion Technologies',
-    sub_title: 'Founder Venture · v2.0.1',
+    sub_title: 'Wildarion Tech · v2.0.1',
     postal_address: 'Wildarion HQ · Vellore, Tamil Nadu',
     city: 'Vellore, Tamil Nadu',
     coordinates: { latitude: 12.9165, longitude: 79.1325 },
@@ -584,8 +584,8 @@ export const POINTS_OF_INTEREST = [
     uid: 'vellore-client-launches',
     location_key: 14,
     page_title: 'Dhanya · Pandiyas · MaxSpeed',
-    title: 'Tamil Nadu Client Launches',
-    sub_title: '7 Live Client Platforms',
+    title: 'Tamil Nadu Clients',
+    sub_title: 'Wildarion · 7 Client Sites',
     postal_address: 'Velapadi & Katpadi · Vellore, TN',
     city: 'Vellore, Tamil Nadu',
     coordinates: { latitude: 12.9052, longitude: 79.1318 },
@@ -834,7 +834,7 @@ export const POINTS_OF_INTEREST = [
     uid: 'ntlt-earthly',
     location_key: 20,
     page_title: 'Spatial 3D Lab · v4.6.0',
-    title: 'Nothing to Listen To · Earthly',
+    title: 'Spatial 3D Lab',
     sub_title: 'v1.1.120 · v4.6.0 · v2.0.88',
     postal_address: 'Jayanagar · Bengaluru, Karnataka',
     city: 'Bengaluru, Karnataka',
@@ -873,7 +873,7 @@ export const POINTS_OF_INTEREST = [
     uid: 'india-news-radar',
     location_key: 21,
     page_title: 'India Radar & Color Studio',
-    title: 'India News Radar & Wada Color',
+    title: 'India News Radar',
     sub_title: '7★ GitHub · v1.6.4 Release',
     postal_address: 'Mylapore · Chennai, Tamil Nadu',
     city: 'Chennai, Tamil Nadu',
@@ -963,7 +963,7 @@ export const TRAILS_PAGE = {
           trail_url: 'vianasoft-simats',
           trail_duration: 'Chennai, TN · Client & Campus',
           trail_description:
-            'Enterprise iOS, Android & Flutter apps built for Vianasoft Technologies (vianasoft.com) alongside institutional & clinical apps at SIMATS Engineering (simatsengineering.com).',
+            'Enterprise iOS, Android & Flutter apps for Vianasoft Technologies (vianasoft.com) alongside SIMATS Engineering builds.',
           trail_thumbnail: { url: './apps/viana360-screen-1.jpg' },
           is_published: true,
         },
@@ -979,11 +979,11 @@ export const TRAILS_PAGE = {
       {
         variation: 'default',
         primary: {
-          trail_name: 'Wildarion Ventures',
-          trail_url: 'wildarion-ventures',
+          trail_name: 'Wildarion Technologies',
+          trail_url: 'wildarion-technologies',
           trail_duration: 'Vellore & Bengaluru · Founder',
           trail_description:
-            'AI surveillance (CEPTRON), proactive Indian-language OS (FONSI), Google Play EV parking (PlatzZonr), FamSafe SOS, and 7 Tamil Nadu client launches.',
+            'Built by Wildarion Technologies: CEPTRON AI, FONSI OS, ZONR & PlatzZonr, FamSafe SOS, and 7 Tamil Nadu client launches.',
           trail_thumbnail: { url: './apps/ceptron.png' },
           is_published: true,
         },
@@ -999,11 +999,11 @@ export const TRAILS_PAGE = {
       {
         variation: 'default',
         primary: {
-          trail_name: 'Redback & Android',
+          trail_name: 'Redback & Play Store',
           trail_url: 'redback-android',
-          trail_duration: 'Vellore & Chennai · Play Store',
+          trail_duration: 'Vellore & Chennai',
           trail_description:
-            'Production APK/IPA client deliveries for Redback IT Solutions Pvt Ltd (redback.in) in Vellore plus 9 offline Indian Law Suite apps live on Google Play.',
+            'Android APK & iOS IPA builds for Redback IT Solutions Pvt Ltd (redback.in) plus 9 offline Indian Law Suite apps.',
           trail_thumbnail: { url: './apps/lawsuite-showcase.jpg' },
           is_published: true,
         },
@@ -1015,11 +1015,11 @@ export const TRAILS_PAGE = {
       {
         variation: 'default',
         primary: {
-          trail_name: 'Self-Initiated & Releases',
+          trail_name: 'Personal & Open Source',
           trail_url: 'self-open-source',
-          trail_duration: 'Chennai · Bengaluru · 74+ Releases',
+          trail_duration: 'Chennai & Bengaluru · 74+ Releases',
           trail_description:
-            'Independent macOS utilities, Apple App Store sound DSP, encrypted Three.js vaults, WebGL worlds, and open-source tools synced live with GitHub Releases.',
+            'CleanYourMac, ZenLife, MyDiary, Imprints, CodeShift & WebGL 3D experiments synced live with GitHub Releases.',
           trail_thumbnail: { url: './apps/mydiary-preview.png' },
           is_published: true,
         },
