@@ -5,6 +5,7 @@ import LocationsBookView from '../views/LocationsBookView.vue';
 import LocationDetailView from '../views/LocationDetailView.vue';
 import SimpleInfoView from '../views/SimpleInfoView.vue';
 import GitReleasesView from '../views/GitReleasesView.vue';
+import Live3DShowcaseView from '../views/Live3DShowcaseView.vue';
 
 const router = createRouter({
   history: createWebHashHistory(),
@@ -43,6 +44,7 @@ const router = createRouter({
       ],
     },
     { path: '/releases', name: 'releases', component: GitReleasesView },
+    { path: '/live-3d', name: 'live-3d', component: Live3DShowcaseView },
     { path: '/about', name: 'about', component: SimpleInfoView },
     { path: '/credits', name: 'credits', component: SimpleInfoView },
     { path: '/legals', name: 'legals', component: SimpleInfoView },

@@ -77,12 +77,37 @@
         :audio-sound-overlay="true"
       />
 
-      <ThreePanorama
-        v-if="poi.hero_360 && poi.hero_360[0]?.image?.url"
-        class="slice__circular-image slice locationPage__three slice"
-        :image="poi.hero_360[0].image.url"
-        :scroll-trigger-initied="scrollTriggerReady"
-      />
+      <div class="poi3dSwitchSection">
+        <div class="poi3dSwitchTabs">
+          <button class="poi3dTab" :class="{ active: threeMode === 'live3d' }" @click="threeMode = 'live3d'">
+            ● 3D LIVE RUNNING WEB
+          </button>
+          <button
+            v-if="poi.hero_360 && poi.hero_360[0]?.image?.url"
+            class="poi3dTab"
+            :class="{ active: threeMode === 'sphere' }"
+            @click="threeMode = 'sphere'"
+          >
+            360° PANORAMA SPHERE
+          </button>
+          <router-link to="/live-3d" class="poi3dAllLink">ALL 3D LIVE APPS ↗</router-link>
+        </div>
+
+        <LiveWeb3DStage
+          v-if="threeMode === 'live3d'"
+          :url="embedLiveUrl"
+          :title="poi.title"
+          :client-name="`${poi.client?.name || 'M Kaushal Maran'} · ${poi.city || 'India'}`"
+          :fallback-image="poi.large_thumbnail?.url || poi.thumbnail?.url"
+        />
+
+        <ThreePanorama
+          v-else-if="poi.hero_360 && poi.hero_360[0]?.image?.url"
+          class="slice__circular-image slice locationPage__three slice"
+          :image="poi.hero_360[0].image.url"
+          :scroll-trigger-initied="scrollTriggerReady"
+        />
+      </div>
 
       <TextImageSlice
         v-if="poi.text_image && poi.text_image[0]"
@@ -164,6 +189,7 @@ import LottieDelay from '../components/LottieDelay.vue';
 import CtaButton from '../components/CtaButton.vue';
 import AudioController from '../components/AudioController.vue';
 import ThreePanorama from '../components/ThreePanorama.vue';
+import LiveWeb3DStage from '../components/LiveWeb3DStage.vue';
 import TextImageSlice from '../components/TextImageSlice.vue';
 import CarouselSlice from '../components/CarouselSlice.vue';
 import RelatedPoi from '../components/RelatedPoi.vue';
@@ -204,7 +230,22 @@ const el = ref(null);
 const locationPage = ref(null);
 const scrollTriggerReady = ref(false);
 const distanceKm = ref(0);
+const threeMode = ref('live3d');
 let headAnim = null;
+
+const EMBED_URL_MAP = {
+  'viana-buy': 'https://vbuy.saveetha.com/',
+  'vstay-vstudy': 'https://vstay.saveetha.com/',
+  'viana-360': 'https://www.vianasoft.com/',
+  'zonr-platzzonr': 'https://zonr-admin.netlify.app/app/',
+  'vellore-client-launches': 'https://sarveshmsm15.github.io/pandiyas-heritage/',
+  'corecare-recovfit': 'https://simatsengineering.com/',
+};
+
+const embedLiveUrl = computed(() => {
+  const uid = poi.value?.uid;
+  return EMBED_URL_MAP[uid] || poi.value?.externalUrl || poi.value?.repoUrl || '';
+});
 
 const locationId = computed(() => route.params.location_id);
 const trailId = computed(() => route.params.trail_id);
@@ -294,13 +335,55 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
+.poi3dSwitchSection {
+  position: relative;
+  z-index: 6;
+  max-width: 1120px;
+  margin: 40px auto 110px;
+  padding: 0 24px;
+}
+
+.poi3dSwitchTabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.poi3dTab {
+  background: #0f2537;
+  color: #f2eee5;
+  border: 2px solid #22d39b;
+  padding: 8px 16px;
+  font-family: figtree, sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.poi3dTab.active {
+  background: #22d39b;
+  color: #091724;
+}
+
+.poi3dAllLink {
+  margin-left: auto;
+  color: #22d39b;
+  font-family: figtree, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
 .poiPatronBanner {
   margin-top: 12px;
   display: flex;
   flex-direction: column;
   gap: 6px;
   background: rgba(22, 23, 29, 0.88);
-  border-left: 4px solid #ff5c35;
+  border-left: 4px solid #22d39b;
   padding: 10px 14px;
   max-width: 680px;
 }
@@ -309,12 +392,12 @@ onBeforeUnmount(() => {
   font-family: figtree, sans-serif;
   font-size: 1.35rem;
   font-weight: 800;
-  color: #f1ece2;
+  color: #f2eee5;
   letter-spacing: 0.04em;
 }
 
 .poiPatronBanner__client a {
-  color: #ff5c35;
+  color: #22d39b;
   text-decoration: underline;
 }
 
@@ -328,7 +411,7 @@ onBeforeUnmount(() => {
 .poiPatronBanner__git {
   font-family: figtree, sans-serif;
   font-size: 1.25rem;
-  color: #5592a6;
+  color: #6ab0c9;
   font-weight: 700;
 }
 
@@ -349,9 +432,9 @@ onBeforeUnmount(() => {
 }
 
 .poiReleasesBox__inner {
-  background: #f1ece2;
-  color: #16171d;
-  border-top: 6px solid #ff5c35;
+  background: #f2eee5;
+  color: #12151b;
+  border-top: 6px solid #22d39b;
   padding: 28px 30px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
@@ -367,8 +450,8 @@ onBeforeUnmount(() => {
 
 .poiReleasesBox__kicker {
   display: inline-block;
-  background: #183b4a;
-  color: #ff5c35;
+  background: #0f2537;
+  color: #22d39b;
   font-size: 1.15rem;
   font-weight: 900;
   letter-spacing: 0.09em;
@@ -381,12 +464,12 @@ onBeforeUnmount(() => {
   font-size: clamp(2.4rem, 3.2vw, 3.2rem);
   letter-spacing: 0.03em;
   margin: 0;
-  color: #16171d;
+  color: #12151b;
 }
 
 .poiReleasesBox__allBtn {
-  background: #ff5c35;
-  color: #16171d;
+  background: #22d39b;
+  color: #12151b;
   padding: 9px 16px;
   font-weight: 800;
   font-size: 1.3rem;
@@ -409,19 +492,19 @@ onBeforeUnmount(() => {
   background: #e5dfd3;
   padding: 12px 16px;
   text-decoration: none;
-  color: #16171d;
-  border-left: 4px solid #183b4a;
+  color: #12151b;
+  border-left: 4px solid #0f2537;
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
 .poiReleaseItem:hover {
   transform: translateX(4px);
-  border-left-color: #ff5c35;
+  border-left-color: #22d39b;
 }
 
 .poiReleaseItem__tag {
-  background: #ff5c35;
-  color: #16171d;
+  background: #22d39b;
+  color: #12151b;
   font-weight: 900;
   font-size: 1.3rem;
   padding: 4px 10px;
@@ -441,7 +524,7 @@ onBeforeUnmount(() => {
 .poiReleaseItem__date {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #183b4a;
+  color: #0f2537;
 }
 
 .poiReleasesBox__empty {
@@ -452,7 +535,7 @@ onBeforeUnmount(() => {
 }
 
 .poiReleasesBox__empty a {
-  color: #183b4a;
+  color: #0f2537;
   font-weight: 800;
   text-decoration: underline;
 }

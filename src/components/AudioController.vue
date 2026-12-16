@@ -8,13 +8,13 @@
         <div class="audioController">
           <div class="audioController__cta" @click="togglePlay">
             <svg v-if="isPlaying" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="12" cy="12" r="11.15" stroke="#FF5C35" stroke-width="1.7" />
-              <rect x="8" y="7" width="2.66667" height="10" fill="#FF5C35" />
-              <rect x="13.3335" y="7" width="2.66667" height="10" fill="#FF5C35" />
+              <circle cx="12" cy="12" r="11.15" stroke="#22d39b" stroke-width="1.7" />
+              <rect x="8" y="7" width="2.66667" height="10" fill="#22d39b" />
+              <rect x="13.3335" y="7" width="2.66667" height="10" fill="#22d39b" />
             </svg>
             <svg v-else width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M9 7L9 17.8L18 12.4L9 7Z" fill="#FF5C35" />
-              <circle cx="12" cy="12" r="11.15" stroke="#FF5C35" stroke-width="1.7" />
+              <path d="M9 7L9 17.8L18 12.4L9 7Z" fill="#22d39b" />
+              <circle cx="12" cy="12" r="11.15" stroke="#22d39b" stroke-width="1.7" />
             </svg>
           </div>
           <div id="waveform" ref="waveBox" @click="seekFromClick">
@@ -80,7 +80,7 @@ const drawWave = () => {
     const bh = norm * (h - 14);
     const x = i * gap + (gap - barW) * 0.5;
     const y = (h - bh) * 0.5;
-    ctx.fillStyle = i <= playedIdx ? '#ff5c35' : '#ffffff';
+    ctx.fillStyle = i <= playedIdx ? '#22d39b' : '#ffffff';
     ctx.beginPath();
     ctx.roundRect(x, y, barW, bh, 3);
     ctx.fill();

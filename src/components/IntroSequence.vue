@@ -113,51 +113,67 @@ onMounted(() => {
   videoSource.value = { src: './assets/video/video-intro-s.mp4', type: 'video/mp4' };
 
   const tl = gsap.timeline({ paused: true });
-  tl.fromTo('.intro__title', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' })
-    .fromTo('.intro__center__largeText__rewind', { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out' }, '-=0.3')
-    .fromTo('.intro__center__largeText > p', { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, '-=0.3')
+  tl.fromTo('.intro__title', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' })
+    .fromTo('.intro__center__largeText__rewind', { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power3.out' }, '-=0.25')
+    .fromTo('.intro__center__largeText > p', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }, '-=0.25')
     .add(() => lottie1.value?.play(), '-=0.2')
-    .fromTo('.intro__center__smallText', { opacity: 0 }, { opacity: 1, duration: 0.4 }, '-=0.1')
-    .fromTo('.intro__bottom', { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.5 }, '-=0.1')
+    .fromTo('.intro__center__smallText', { opacity: 0 }, { opacity: 1, duration: 0.3 }, '-=0.15')
+    .fromTo('.intro__bottom', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35 }, '-=0.15')
     .add(() => lottie2.value?.play());
 
   tl.play();
+
+  setTimeout(() => {
+    gsap.to(
+      ['.intro__title', '.intro__center__largeText__rewind', '.intro__center__largeText > p', '.intro__center__smallText', '.intro__bottom'],
+      { opacity: 1, y: 0, scale: 1, duration: 0.25, overwrite: 'auto' }
+    );
+  }, 1500);
 });
 
+let fallbackTimer = null;
+
 const advanceStep = () => {
+  if (fallbackTimer) {
+    clearTimeout(fallbackTimer);
+    fallbackTimer = null;
+  }
   if (step.value === 0) {
     gsap.set('.intro--2', { pointerEvents: 'unset' });
-    gsap.to('.intro--2', { opacity: 1, duration: 0.5 });
+    gsap.to('.intro--2', { opacity: 1, duration: 0.4 });
     step.value += 1;
   } else if (step.value === 1) {
     gsap.set('.intro--2', { pointerEvents: 'none' });
     gsap.to('.intro--2', {
       opacity: 0,
-      duration: 0.5,
+      duration: 0.4,
       onComplete: () => {
         if (utils.getIsMobile && mapOptionsStore.mapOptions.localisation_feature) {
           mapActions?.getUserLocation?.();
         }
         emit('locationAsked');
         step.value += 1;
+        gsap.set('.intro--3', { pointerEvents: 'auto' });
+        gsap.to('.intro--3', { opacity: 1, duration: 0.25 });
+        gsap.to('.intro--3 .cta', { opacity: 1, duration: 0.3, delay: 0.1 });
         const vid = videoRef.value;
         if (vid) {
-          vid.play().catch(() => {
-            gsap.to('.intro--3', { opacity: 1, duration: 0.1 });
-            gsap.to('.intro--3 .cta', { opacity: 1, duration: 0.4 });
-          });
-          gsap.to('.intro--3', { opacity: 1, duration: 0, delay: 0.15 });
-          gsap.to('.intro--3 .cta', { opacity: 1, duration: 0.5, delay: 0.9 });
+          vid.currentTime = 0;
+          vid.play().catch(() => {});
+          // Failsafe auto-advance after video duration (3.5s) in case browser throttles video
+          fallbackTimer = setTimeout(() => {
+            if (step.value === 2) advanceStep();
+          }, 3600);
         } else {
           advanceStep();
         }
       },
     });
   } else if (step.value === 2) {
-    step.value = 0;
+    step.value = 3;
     gsap.to('.intro', {
       opacity: 0,
-      duration: 0.5,
+      duration: 0.45,
       onComplete: () => emit('close'),
     });
     mapActions?.zoomIntoView?.();

@@ -261,8 +261,8 @@ onMounted(() => {
   position: fixed;
   inset: 0;
   z-index: 22;
-  background: #16171d;
-  color: #f1ece2;
+  background: #12151b;
+  color: #f2eee5;
   overflow: hidden;
   font-family: figtree, sans-serif;
 }
@@ -292,7 +292,7 @@ onMounted(() => {
 .gitReleasesPage__head h1 {
   font-family: nirvana, figtree, sans-serif;
   font-size: clamp(3.4rem, 5.4vw, 6.2rem);
-  color: #f1ece2;
+  color: #f2eee5;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   margin: 0;
@@ -307,13 +307,13 @@ onMounted(() => {
 }
 
 .gitReleasesPage__badge {
-  background: #183b4a;
-  color: #f1ece2;
+  background: #0f2537;
+  color: #f2eee5;
   padding: 6px 14px;
   font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  border: 1px solid #5592a6;
+  border: 1px solid #6ab0c9;
 }
 
 .gitReleasesPage__badge.is-live {
@@ -329,12 +329,12 @@ onMounted(() => {
 }
 
 .gitReleasesPage__warn {
-  color: #ff9c80;
+  color: #89f0cf;
 }
 
 .gitReleasesPage__syncBtn {
-  background: #ff5c35;
-  color: #16171d;
+  background: #22d39b;
+  color: #12151b;
   border: none;
   padding: 8px 18px;
   font-family: figtree, sans-serif;
@@ -348,7 +348,7 @@ onMounted(() => {
 
 .gitReleasesPage__syncBtn:hover:not(:disabled) {
   transform: rotate(0deg) scale(1.04);
-  background: #ff734f;
+  background: #3debb4;
 }
 
 .gitReleasesPage__stats {
@@ -360,7 +360,7 @@ onMounted(() => {
 
 .statCard {
   background: #1f222a;
-  border-left: 4px solid #ff5c35;
+  border-left: 4px solid #22d39b;
   padding: 16px 18px;
   display: flex;
   flex-direction: column;
@@ -370,7 +370,7 @@ onMounted(() => {
 .statCard strong {
   font-family: nirvana, sans-serif;
   font-size: 2.6rem;
-  color: #ff5c35;
+  color: #22d39b;
 }
 
 .statCard span {
@@ -395,7 +395,7 @@ onMounted(() => {
 
 .filterPill {
   background: #1f222a;
-  color: #f1ece2;
+  color: #f2eee5;
   border: 1px solid #354754;
   padding: 8px 16px;
   font-size: 1.35rem;
@@ -405,15 +405,15 @@ onMounted(() => {
 }
 
 .filterPill.active {
-  background: #ff5c35;
-  color: #16171d;
-  border-color: #ff5c35;
+  background: #22d39b;
+  color: #12151b;
+  border-color: #22d39b;
 }
 
 .filterPill--client.active {
-  background: #183b4a;
-  color: #ff5c35;
-  border-color: #ff5c35;
+  background: #0f2537;
+  color: #22d39b;
+  border-color: #22d39b;
 }
 
 .repoHeaderRow {
@@ -436,7 +436,7 @@ onMounted(() => {
 .secTitle {
   font-family: special-elit, figtree, sans-serif;
   font-size: 2.2rem;
-  color: #ff5c35;
+  color: #22d39b;
   letter-spacing: 0.04em;
   margin: 0 0 18px;
 }
@@ -448,10 +448,10 @@ onMounted(() => {
 }
 
 .releaseCard {
-  background: #f1ece2;
-  color: #16171d;
+  background: #f2eee5;
+  color: #12151b;
   padding: 20px 22px;
-  border-top: 6px solid #183b4a;
+  border-top: 6px solid #0f2537;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
   display: flex;
   flex-direction: column;
@@ -459,7 +459,7 @@ onMounted(() => {
 }
 
 .releaseCard.is-new {
-  border-top-color: #ff5c35;
+  border-top-color: #22d39b;
 }
 
 .releaseCard__top {
@@ -470,22 +470,22 @@ onMounted(() => {
 }
 
 .tagPill {
-  background: #ff5c35;
-  color: #16171d;
+  background: #22d39b;
+  color: #12151b;
   font-weight: 900;
   font-size: 1.25rem;
   padding: 3px 9px;
 }
 
 .tagPill--new {
-  background: #183b4a;
-  color: #ff5c35;
+  background: #0f2537;
+  color: #22d39b;
 }
 
 .langPill,
 .cityPill {
-  background: #183b4a;
-  color: #f1ece2;
+  background: #0f2537;
+  color: #f2eee5;
   font-size: 1.15rem;
   font-weight: 700;
   padding: 3px 9px;
@@ -503,7 +503,7 @@ onMounted(() => {
   font-size: 2.3rem;
   letter-spacing: 0.03em;
   margin: 2px 0;
-  color: #16171d;
+  color: #12151b;
 }
 
 .patronRow {
@@ -513,7 +513,7 @@ onMounted(() => {
 }
 
 .patronRow a {
-  color: #183b4a;
+  color: #0f2537;
   font-weight: 800;
   text-decoration: underline;
 }
@@ -537,22 +537,22 @@ onMounted(() => {
 .actionLink {
   font-size: 1.25rem;
   font-weight: 800;
-  color: #16171d;
+  color: #12151b;
   background: #e2dacd;
   padding: 6px 12px;
   text-decoration: none;
-  border-bottom: 2px solid #183b4a;
+  border-bottom: 2px solid #0f2537;
 }
 
 .actionLink--alt {
-  background: #183b4a;
-  color: #f1ece2;
-  border-bottom-color: #ff5c35;
+  background: #0f2537;
+  color: #f2eee5;
+  border-bottom-color: #22d39b;
 }
 
 .emptyState {
   background: #1f222a;
-  border: 1px dashed #5592a6;
+  border: 1px dashed #6ab0c9;
   padding: 24px;
   font-size: 1.5rem;
   color: #c4cdd1;

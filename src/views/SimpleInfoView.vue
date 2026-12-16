@@ -20,7 +20,21 @@
             />
           </LottieDelay>
         </div>
-        <div class="simple-page__column__row" />
+        <div v-if="route.name === 'about'" class="simple-page__column__row aboutPortraitWrap">
+          <div class="aboutPortraitCard">
+            <div class="aboutPortraitCard__tape" />
+            <img :src="'./assets/images/kaushal-portrait.png'" alt="M Kaushal Maran" />
+            <div class="aboutPortraitCard__caption">
+              <strong>M KAUSHAL MARAN</strong>
+              <span>Founder · Wildarion Technologies · B.Tech IT (SIMATS)</span>
+            </div>
+          </div>
+          <div class="aboutQuickLinks">
+            <a href="./Kaushal-Maran-M-CV.pdf" target="_blank" rel="noopener" class="aboutQuickBtn">DOWNLOAD CV PDF ↗</a>
+            <router-link to="/live-3d" class="aboutQuickBtn aboutQuickBtn--alt">3D LIVE WEB →</router-link>
+          </div>
+        </div>
+        <div v-else class="simple-page__column__row" />
       </div>
 
       <div class="simple-page__column">
@@ -54,3 +68,99 @@ const pageData = computed(() => {
   return ABOUT_DATA;
 });
 </script>
+
+<style scoped>
+.aboutPortraitWrap {
+  margin-top: 2.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.6rem;
+}
+
+.aboutPortraitCard {
+  position: relative;
+  background: #f2eee5;
+  padding: 14px 14px 18px;
+  width: min(320px, 78vw);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
+  transform: rotate(-2.5deg);
+  border-bottom: 5px solid #22d39b;
+}
+
+.aboutPortraitCard__tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 96px;
+  height: 24px;
+  transform: translateX(-50%) rotate(2deg);
+  background: rgba(34, 211, 155, 0.78);
+}
+
+.aboutPortraitCard img {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  object-position: top center;
+  background: #0f2537;
+  display: block;
+}
+
+.aboutPortraitCard__caption {
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: #12151b;
+  font-family: figtree, sans-serif;
+}
+
+.aboutPortraitCard__caption strong {
+  font-family: special-elit, figtree, sans-serif;
+  font-size: 1.8rem;
+  letter-spacing: 0.04em;
+}
+
+.aboutPortraitCard__caption span {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0f2537;
+}
+
+.aboutQuickLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.aboutQuickBtn {
+  background: #22d39b;
+  color: #091724;
+  padding: 8px 14px;
+  font-family: figtree, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transform: rotate(-1deg);
+}
+
+.aboutQuickBtn--alt {
+  background: #0f2537;
+  color: #22d39b;
+  border: 1px solid #22d39b;
+  transform: rotate(1deg);
+}
+
+:deep(.legals__section a),
+:deep(.credits__section a) {
+  color: #22d39b;
+}
+
+@media only screen and (max-width: 829px) {
+  .aboutPortraitWrap {
+    align-items: flex-start;
+  }
+}
+</style>

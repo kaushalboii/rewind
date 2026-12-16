@@ -39,6 +39,9 @@
             {{ cf.label }}
           </button>
         </div>
+        <router-link to="/live-3d" class="indiaHudBar__gitLink indiaHudBar__live3d">
+          3D LIVE WEB
+        </router-link>
         <router-link to="/releases" class="indiaHudBar__gitLink">
           <span class="dot" :class="{ live: githubStore.mode === 'live' }" />
           GIT ({{ githubStore.repos.length || 69 }}) · {{ githubStore.releases.length || 74 }} RELEASES
@@ -258,7 +261,7 @@ onBeforeUnmount(() => {
 
 .indiaHudBar__pill {
   background: rgba(22, 23, 29, 0.9);
-  color: #f1ece2;
+  color: #f2eee5;
   border: 1px solid #354b59;
   font-family: figtree, sans-serif;
   font-size: 1.15rem;
@@ -276,9 +279,9 @@ onBeforeUnmount(() => {
 
 .indiaHudBar__pill:hover,
 .indiaHudBar__pill.active {
-  background: #ff5c35;
-  color: #16171d;
-  border-color: #ff5c35;
+  background: #22d39b;
+  color: #12151b;
+  border-color: #22d39b;
   transform: rotate(0deg) scale(1.04);
 }
 
@@ -287,9 +290,9 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: #183b4a;
-  color: #f1ece2;
-  border: 2px solid #ff5c35;
+  background: #0f2537;
+  color: #f2eee5;
+  border: 2px solid #22d39b;
   padding: 7px 14px;
   font-family: figtree, sans-serif;
   font-size: 1.25rem;
@@ -302,8 +305,8 @@ onBeforeUnmount(() => {
 }
 
 .indiaHudBar__gitLink:hover {
-  background: #ff5c35;
-  color: #16171d;
+  background: #22d39b;
+  color: #12151b;
   transform: rotate(0deg) scale(1.04);
 }
 
@@ -311,7 +314,7 @@ onBeforeUnmount(() => {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #ff5c35;
+  background: #22d39b;
 }
 
 .indiaHudBar__gitLink .dot.live {

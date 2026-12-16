@@ -74,6 +74,7 @@
           <a class="navComponent__nav__link__complex" :href="`mailto:${$t('nav.email')}`">{{ $t('nav.email') }}</a>
           <a class="navComponent__nav__link__simple" :href="$t('nav.place.address')" target="_blank" rel="noopener" v-html="$t('nav.place.label')" />
           <a class="navComponent__nav__link__simple" href="./Kaushal-Maran-M-CV.pdf" target="_blank" rel="noopener">Download Resume (CV PDF)</a>
+          <router-link class="navComponent__nav__link__simple" to="/live-3d" @click="handleToggle(false)">3D Live Web Lab →</router-link>
         </div>
 
         <div class="navComponent__nav__foot">
@@ -81,7 +82,7 @@
           <ul class="navComponent__nav__foot__right">
             <li>{{ $t('nav.socials.label') }}</li>
             <li v-for="(social, sIdx) in $tm('nav.socials.links')" :key="sIdx">
-              <a :href="social.link" target="_blank" rel="noopener" style="font-family: figtree, sans-serif; font-size: 1.4rem; color: #ff5c35; font-weight: 700; text-transform: uppercase;">
+              <a :href="social.link" target="_blank" rel="noopener" style="font-family: figtree, sans-serif; font-size: 1.4rem; color: #22d39b; font-weight: 700; text-transform: uppercase;">
                 {{ social.label }}
               </a>
             </li>
