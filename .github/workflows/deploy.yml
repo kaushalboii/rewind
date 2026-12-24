@@ -5,8 +5,9 @@ on:
     branches:
       - main
   schedule:
-    # Auto-sync every 1 hour from kaushalboii public repos & READMEs
-    - cron: '0 * * * *'
+    # Off-peak prime minute (:23) every hour — avoids GitHub Actions' congested :00 slot
+    # where scheduled runs are routinely delayed or dropped.
+    - cron: '23 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -48,7 +49,9 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add README.md
-            git commit -m "chore(sync): auto-update public projects from kaushalboii READMEs [skip ci]"
+            # Note: pushes made with GITHUB_TOKEN never recursively trigger workflows,
+            # so [skip ci] is intentionally omitted to avoid interfering with cron scheduling.
+            git commit -m "chore(sync): auto-update public projects from kaushalboii READMEs"
             git push origin main
           else
             echo "README.md is already up to date."

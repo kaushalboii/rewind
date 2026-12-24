@@ -413,7 +413,13 @@ async function enrichRepo(rawRepo) {
 function buildReadmeAutoSection(repos) {
   const showcase = repos
     .filter((r) => !r.isCoursework && !r.isFork && r.owner?.toLowerCase() === USER_LOWER)
-    .sort((a, b) => new Date(b.pushedAt || b.createdAt) - new Date(a.pushedAt || a.createdAt));
+    .sort((a, b) => {
+      // Keep rewind itself pinned after other active repos so automated README commits
+      // never hijack the #1 slot ahead of newly pushed projects.
+      if (a.name === 'rewind' && b.name !== 'rewind') return 1;
+      if (b.name === 'rewind' && a.name !== 'rewind') return -1;
+      return new Date(b.pushedAt || b.createdAt) - new Date(a.pushedAt || a.createdAt);
+    });
 
   const withImages = showcase.filter((r) => r.coverImage);
   const withoutImages = showcase.filter((r) => !r.coverImage);
