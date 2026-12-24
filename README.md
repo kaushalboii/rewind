@@ -60,6 +60,135 @@
 
 ---
 
+## All Public Projects (Auto-Synced from GitHub READMEs)
+
+<!-- AUTO-PROJECTS:START -->
+_Auto-synced exclusively from public [`kaushalboii`](https://github.com/kaushalboii) repositories and their `README.md` files (42 projects · 13 with profile-hosted preview images)._
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/kaushalboii/MyDiary"><img src="https://raw.githubusercontent.com/kaushalboii/MyDiary/main/docs/screenshots/desktop-shelf-light.png" alt="MyDiary" width="100%" /></a><br />
+      <strong><a href="https://github.com/kaushalboii/MyDiary">MyDiary</a></strong> <sub><code>TypeScript</code> · ★ 7 · <a href="https://kaushalboii.github.io/MyDiary/">Live ↗</a></sub><br />
+      <sub>An editorial 3D physical memory library &amp; interactive flipbook diary built with Next.js 16, React 19, Three.js, and Tailwind CSS v4. Experience…</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/kaushalboii/Nothing-to-listen-to"><img src="https://raw.githubusercontent.com/kaushalboii/Nothing-to-listen-to/main/docs/assets/desktop-hero.jpg" alt="Nothing-to-listen-to" width="100%" /></a><br />
+      <strong><a href="https://github.com/kaushalboii/Nothing-to-listen-to">Nothing-to-listen-to</a></strong> <sub><code>TypeScript</code> · ★ 12 · <a href="https://kaushalboii.github.io/Nothing-to-listen-to/">Live ↗</a></sub><br />
+      <sub>An immersive, ad-free WebGL 3D musical universe with real-time multi-user Jam sessions, custom playlists, lossless low-data streaming, and mobile…</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/kaushalboii/clicksite"><img src="https://raw.githubusercontent.com/kaushalboii/clicksite/main/assets/banner.svg" alt="clicksite" width="100%" /></a><br />
+      <strong><a href="https://github.com/kaushalboii/clicksite">clicksite</a></strong> <sub><code>JavaScript</code> · <a href="https://kaushalboii.github.io/clicksite/">Live ↗</a></sub><br />
+      <sub>Open-source full-page screenshot extension for Chrome, Edge, Brave, and Arc. No ads, no paywalled editor, no telemetry, and no broad &quot;Read your…</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/kaushalboii/tink"><img src="https://raw.githubusercontent.com/kaushalboii/tink/main/docs/og-preview.jpg" alt="tink" width="100%" /></a><br />
+      <strong><a href="https://github.com/kaushalboii/tink">tink</a></strong> <sub><code>Python</code> · <a href="https://kaushalboii.github.io/tink/">Live ↗</a></sub><br />
+      <sub>Kanchipuram · காஞ்சிபுரம் — One Gold Thread</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/kaushalboii/earthly"><img src="https://raw.githubusercontent.com/kaushalboii/earthly/main/.github/screenshots/evening-sunset.jpg" alt="earthly" width="100%" /></a><br />
+      <strong><a href="https://github.com/kaushalboii/earthly">earthly</a></strong> <sub><code>HTML</code> · <a href="https://kaushalboii.github.io/earthly/">Live ↗</a></sub><br />
+      <sub>A real-time Three.js WebGL2 HDR 24-hour countryside horizon — synced by default to your real local morning, midday, golden sunset, and moonlit night…</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/kaushalboii/rewind"><img src="https://raw.githubusercontent.com/kaushalboii/rewind/main/docs/readme/rewind-intro.png" alt="rewind" width="100%" /></a><br />
+      <strong><a href="https://github.com/kaushalboii/rewind">rewind</a></strong> <sub><code>JavaScript</code> · ★ 11 · <a href="https://kaushalboii.github.io/rewind/">Live ↗</a></sub><br />
+      <sub>Interactive South India Spatial Archive, Live 3D Web Showcase &amp; GitHub Releases Tracker</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/kaushalboii/imprints"><img src="https://raw.githubusercontent.com/kaushalboii/imprints/main/docs/readme/map.png" alt="imprints" width="100%" /></a><br />
+      <strong><a href="https://github.com/kaushalboii/imprints">imprints</a></strong> <sub><code>JavaScript</code> · ★ 1 · <a href="https://kaushalboii.github.io/imprints/">Live ↗</a></sub><br />
+      <sub>Private Visual Archive &amp; Memories Vault by M Kaushal Maran</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/kaushalboii/kaushals-deck"><img src="https://raw.githubusercontent.com/kaushalboii/kaushals-deck/main/docs/readme/hero-dark.png" alt="kaushals-deck" width="100%" /></a><br />
+      <strong><a href="https://github.com/kaushalboii/kaushals-deck">kaushals-deck</a></strong> <sub><code>JavaScript</code> · <a href="https://kaushalboii.github.io/kaushals-deck/">Live ↗</a></sub><br />
+      <sub>KM—61 · Kaushal Maran's 3D Keyboard Portfolio</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/kaushalboii/skyward-echo"><img src="https://raw.githubusercontent.com/kaushalboii/skyward-echo/main/assets/skyward-echo-crest.png" alt="skyward-echo" width="100%" /></a><br />
+      <strong><a href="https://github.com/kaushalboii/skyward-echo">skyward-echo</a></strong> <sub><code>JavaScript</code> · <a href="https://kaushalboii.github.io/skyward-echo/">Live ↗</a></sub><br />
+      <sub>An atmospheric astral ascent arcade game built with zero-dependency HTML5 Canvas, custom SVG iconography, 120 Hz physics, and procedural Web Audio.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/kaushalboii/mini-battle"><img src="https://raw.githubusercontent.com/kaushalboii/mini-battle/main/docs/images/city-hub-map.svg" alt="mini-battle" width="100%" /></a><br />
+      <strong><a href="https://github.com/kaushalboii/mini-battle">mini-battle</a></strong> <sub><code>TypeScript</code> · ★ 9 · <a href="https://kaushalboii.github.io/mini-battle/">Live ↗</a></sub><br />
+      <sub>An interactive 3D City &amp; Multi-Game Arcade Portal built with PixiJS 8, @pixi/3d, React 19, TypeScript, and MiniBattle Net P2P WebRTC multiplayer…</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/kaushalboii/proctora"><img src="https://raw.githubusercontent.com/kaushalboii/proctora/main/docs/images/landing-page.png" alt="proctora" width="100%" /></a><br />
+      <strong><a href="https://github.com/kaushalboii/proctora">proctora</a></strong> <sub><code>TypeScript</code> · <a href="https://kaushalboii.github.io/proctora/">Live ↗</a></sub><br />
+      <sub>Secure Assessments. Smarter Outcomes.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/kaushalboii/LIVE-ASCII"><img src="https://raw.githubusercontent.com/kaushalboii/LIVE-ASCII/main/assets/preview-banner.jpg" alt="LIVE-ASCII" width="100%" /></a><br />
+      <strong><a href="https://github.com/kaushalboii/LIVE-ASCII">LIVE-ASCII</a></strong> <sub><code>JavaScript</code> · <a href="https://kaushalboii.github.io/LIVE-ASCII/">Live ↗</a></sub><br />
+      <sub>“In a world of fleeting moments, you are my constant. My feelings for you will never end.”</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/kaushalboii/codeshift"><img src="https://raw.githubusercontent.com/kaushalboii/codeshift/main/public/preview.svg" alt="codeshift" width="100%" /></a><br />
+      <strong><a href="https://github.com/kaushalboii/codeshift">codeshift</a></strong> <sub><code>JavaScript</code> · ★ 14 · <a href="https://kaushalboii.github.io/codeshift/">Live ↗</a></sub><br />
+      <sub>⚡ CodeShift — Real-Time Collaborative Code Sharing</sub>
+    </td>
+    <td width="50%"></td>
+  </tr>
+</table>
+
+<details>
+<summary>More public <code>kaushalboii</code> projects (29)</summary>
+
+| Project | Language | Summary | Links |
+| :--- | :--- | :--- | :--- |
+| **Live-news-updated-India** | `HTML` | 🔴 India News Radar · Live News Updated India | [Repo](https://github.com/kaushalboii/Live-news-updated-India) · [Live](https://kaushalboii.github.io/Live-news-updated-India/) |
+| **sheafcut** | `CSS` | Website builder and live stem-by-stem bouquet studio for independent florists — built as a fast, zero-dependency… | [Repo](https://github.com/kaushalboii/sheafcut) · [Live](https://kaushalboii.github.io/sheafcut/) |
+| **crack** | `Python` | A self-hosted, scope-enforced AppSec & DevSecOps platform built around test-verified deterministic remediation: scan… | [Repo](https://github.com/kaushalboii/crack) |
+| **TimeFreezeVR** | `C#` | — | [Repo](https://github.com/kaushalboii/TimeFreezeVR) |
+| **what-can-we-create-next** | `JavaScript` | A pure-code, precision-aligned Three.js 3D kinetic sculpture studio & living fieldbook built to share on LinkedIn… | [Repo](https://github.com/kaushalboii/what-can-we-create-next) · [Live](https://kaushalboii.github.io/what-can-we-create-next/) |
+| **Sovkyn** | `Rust` | Sovkyn — Safe Personal Expense, To-Do & Daily Life Vault (100% Rust) | [Repo](https://github.com/kaushalboii/Sovkyn) |
+| **edith** | `Swift` | EDITH — Personal Voice Phone Controller (iOS + Android + Web) | [Repo](https://github.com/kaushalboii/edith) · [Live](https://kaushalboii.github.io/edith/) |
+| **collab-notes** | `Code` | — | [Repo](https://github.com/kaushalboii/collab-notes) |
+| **silence** | `GDScript` | Things are coming for the light. Keep it burning until dawn. | [Repo](https://github.com/kaushalboii/silence) · [Live](https://kaushalboii.github.io/silence/) |
+| **color-combinations** | `JavaScript` | A Dictionary of Color Combinations (配色総鑑) | [Repo](https://github.com/kaushalboii/color-combinations) · [Live](https://kaushalboii.github.io/color-combinations/) |
+| **Kaushals-Portfolio-Mini** | `TypeScript` | Interactive, physics-driven Bento portfolio engineered with React 19, TypeScript, Tailwind CSS, and Framer Motion. | [Repo](https://github.com/kaushalboii/Kaushals-Portfolio-Mini) · [Live](https://kaushalboii.github.io/Kaushals-Portfolio-Mini/) |
+| **Kaushals-Portfolio** | `JavaScript` | 🚪 M Kaushal Maran — Portfolio & Systems Architecture | [Repo](https://github.com/kaushalboii/Kaushals-Portfolio) · [Live](https://kaushalboii.github.io/Kaushals-Portfolio/) |
+| **portfolio** | `HTML` | 🌌 M Kaushal Maran — Premium Portfolio | [Repo](https://github.com/kaushalboii/portfolio) · [Live](https://kaushalboii.github.io/portfolio/) |
+| **Zonr** | `HTML` | Official Privacy Policy website for ZONR (Smart Parking & EV Charging), developed and operated by Wildarion… | [Repo](https://github.com/kaushalboii/Zonr) · [Live](https://kaushalboii.github.io/Zonr/) |
+| **Hitrush** | `C#` | — | [Repo](https://github.com/kaushalboii/Hitrush) |
+| **3d-ticket-booking** | `TypeScript` | This contains everything you need to run your app locally. | [Repo](https://github.com/kaushalboii/3d-ticket-booking) · [Live](https://kaushalboii.github.io/3d-ticket-booking/) |
+| **Open-world-ASCII-MMORPG** | `Python` | A gritty, strictly printable single-cell ASCII (32..126) feudal war campaign, siege tactics, logistics, and… | [Repo](https://github.com/kaushalboii/Open-world-ASCII-MMORPG) · [Live](https://kaushalboii.github.io/Open-world-ASCII-MMORPG/) |
+| **Nightclimb** | `Python` | Terminal arcade collection — 6 classic games in pure Python + curses. | [Repo](https://github.com/kaushalboii/Nightclimb) · [Live](https://kaushalboii.github.io/Nightclimb/) |
+| **Earth-Roamer** | `JavaScript` | 🌍 Earth Roamer // Human Free-Flight Simulator (Mach 20) | [Repo](https://github.com/kaushalboii/Earth-Roamer) |
+| **SliceIt** | `TypeScript` | Premium Arcade Fruit Slicing Experience | [Repo](https://github.com/kaushalboii/SliceIt) · [Live](https://kaushalboii.github.io/SliceIt/) |
+| **FuelMe** | `TypeScript` | ⚡ FuelMe — The Indian Alternative to Buy Me a Coffee | [Repo](https://github.com/kaushalboii/FuelMe) · [Live](https://kaushalboii.github.io/FuelMe/) |
+| **cruseqr** | `TypeScript` | CruseQR — Complete QR Code Creation & Management SaaS Platform | [Repo](https://github.com/kaushalboii/cruseqr) · [Live](https://kaushalboii.github.io/cruseqr/) |
+| **CleanYourMacKeyboard** | `Swift` | A modern, premium macOS utility that locks your keyboard so you can safely clean it without triggering accidental… | [Repo](https://github.com/kaushalboii/CleanYourMacKeyboard) · [Live](https://kaushalboii.github.io/CleanYourMacKeyboard/) |
+| **anonymous-chat** | `HTML` | — | [Repo](https://github.com/kaushalboii/anonymous-chat) |
+| **Zenlife-Stress-relief-app-using-sound-and-music** | `Swift` | — | [Repo](https://github.com/kaushalboii/Zenlife-Stress-relief-app-using-sound-and-music) |
+| **Chatbot** | `Code` | — | [Repo](https://github.com/kaushalboii/Chatbot) |
+| **zenlife-backend** | `Python` | ZenLife AI-generated sound backend | [Repo](https://github.com/kaushalboii/zenlife-backend) |
+| **ClearVote** | `JavaScript` | 🗳️ ClearVote – AI-Powered Chat Assistant for DAO Governance | [Repo](https://github.com/kaushalboii/ClearVote) · [Live](https://clear-vote.vercel.app) |
+| **stress-management-app-using-music** | `Code` | — | [Repo](https://github.com/kaushalboii/stress-management-app-using-music) |
+
+</details>
+
+<!-- AUTO-PROJECTS:END -->
+
+---
+
 ## India Corridor & Client Attributions
 
 Every project mapped across **Chennai**, **Vellore**, and **Bengaluru** includes explicit client attribution, origin city, live links, and release logs:

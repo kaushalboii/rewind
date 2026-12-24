@@ -136,6 +136,44 @@
         />
       </template>
 
+      <section v-if="readmeGalleryImages.length" class="poiReadmeGallery">
+        <div class="poiReleasesBox__inner">
+          <div class="poiReleasesBox__head">
+            <div>
+              <span class="poiReleasesBox__kicker">AUTO-SYNCED FROM GITHUB README</span>
+              <h2>{{ poi.repoName }} — Profile-Hosted Screenshots</h2>
+            </div>
+            <a
+              v-if="repoMeta?.readmeUrl || poi.readmeUrl"
+              :href="repoMeta?.readmeUrl || poi.readmeUrl"
+              target="_blank"
+              rel="noopener"
+              class="poiReleasesBox__allBtn"
+            >
+              VIEW README.md ↗
+            </a>
+          </div>
+          <div class="poiReadmeGallery__grid">
+            <a
+              v-for="img in readmeGalleryImages"
+              :key="img.url"
+              :href="img.url"
+              target="_blank"
+              rel="noopener"
+              class="poiReadmeGallery__item"
+            >
+              <img
+                :src="img.url"
+                :alt="img.alt || poi.title"
+                loading="lazy"
+                @error="(e) => (e.target.parentElement.style.display = 'none')"
+              />
+              <span>{{ img.alt || poi.title }}</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section v-if="poi.repoName || poiReleases.length" class="poiReleasesBox">
         <div class="poiReleasesBox__inner">
           <div class="poiReleasesBox__head">
@@ -208,6 +246,11 @@ const githubStore = useGitHubStore();
 const mapActions = inject('mapActions');
 
 const repoMeta = computed(() => (poi.value?.repoName ? githubStore.getRepoByName(poi.value.repoName) : null));
+const readmeGalleryImages = computed(() => {
+  const fromRepo = repoMeta.value?.readmeImages;
+  if (Array.isArray(fromRepo) && fromRepo.length) return fromRepo;
+  return Array.isArray(poi.value?.readmeImages) ? poi.value.readmeImages : [];
+});
 const poiReleases = computed(() => (poi.value?.repoName ? githubStore.getReleasesForRepo(poi.value.repoName) : []));
 const formatShortDate = (iso) => {
   if (!iso) return '-';
@@ -421,6 +464,53 @@ onBeforeUnmount(() => {
   color: #e4ded3;
   margin: 0;
   line-height: 1.4;
+}
+
+.poiReadmeGallery {
+  position: relative;
+  z-index: 5;
+  margin: 70px auto 0;
+  max-width: 1060px;
+  padding: 0 24px;
+}
+
+.poiReadmeGallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.poiReadmeGallery__item {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: #e5dfd3;
+  border: 2px solid #2c3a4b;
+  overflow: hidden;
+  color: #1e242c;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.poiReadmeGallery__item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.22);
+}
+
+.poiReadmeGallery__item img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  background: #1a2028;
+}
+
+.poiReadmeGallery__item span {
+  padding: 8px 10px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .poiReleasesBox {

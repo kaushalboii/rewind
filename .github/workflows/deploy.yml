@@ -5,11 +5,12 @@ on:
     branches:
       - main
   schedule:
-    - cron: '0 */6 * * *'
+    # Auto-sync every 1 hour from kaushalboii public repos & READMEs
+    - cron: '0 * * * *'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -22,8 +23,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout SHA-256 repository
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git clone --branch main --depth 1 https://github.com/${{ github.repository }}.git .
+          git clone --branch main --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" .
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -34,10 +37,22 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Sync latest GitHub repos & releases snapshot
+      - name: Sync latest kaushalboii public repos, README summaries & profile-only images
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/refresh-github-live.mjs
+
+      - name: Commit updated README.md if public projects changed
+        run: |
+          if ! git diff --quiet README.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "chore(sync): auto-update public projects from kaushalboii READMEs [skip ci]"
+            git push origin main
+          else
+            echo "README.md is already up to date."
+          fi
 
       - name: Build production bundle
         run: npm run build

@@ -337,6 +337,12 @@ export function formatRepoTitle(name) {
     .trim();
 }
 
+export function isOwnedByProfile(url = '', owner = '') {
+  if (owner && String(owner).toLowerCase() === GITHUB_USER.toLowerCase()) return true;
+  if (!url) return false;
+  return new RegExp(`^https://github\\.com/${GITHUB_USER}/`, 'i').test(url);
+}
+
 export function buildLiveNewPoi(repo, existingCount) {
   const attr = inferAttribution(repo);
   const hash = Array.from(repo.name).reduce((s, ch) => s + ch.charCodeAt(0), 0);
@@ -346,6 +352,8 @@ export function buildLiveNewPoi(repo, existingCount) {
   const lng = (attr.anchor?.lng || 77.5946) + dLng;
   const uid = `gh-${repo.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   const createdStr = (repo.createdAt || '').slice(0, 10) || 'Recent';
+  const coverUrl = repo.coverImage || repo.readmeImages?.[0]?.url || '';
+  const summaryText = repo.readmeSummary || attr.purpose;
 
   return {
     uid,
@@ -355,16 +363,20 @@ export function buildLiveNewPoi(repo, existingCount) {
     sub_title: `LIVE REPO · ${repo.language || 'Code'}`,
     postal_address: `${attr.patron.shortName} · ${attr.city}`,
     coordinates: { latitude: lat, longitude: lng },
-    thumbnail: { url: './apps/radar-preview.jpg' },
-    large_thumbnail: { url: './apps/codeshift-preview.svg' },
+    thumbnail: { url: coverUrl || './apps/radar-preview.jpg' },
+    large_thumbnail: { url: coverUrl || './apps/codeshift-preview.svg' },
     hero_360: [{ image: { url: './assets/images/panoramas/radar-360.jpg' } }],
     externalUrl: repo.homepageUrl || repo.url,
     repoUrl: repo.url,
+    readmeUrl: repo.readmeUrl || `${repo.url}#readme`,
     repoName: repo.name,
     isLiveNew: true,
     client: attr.patron,
     city: attr.city,
-    purpose: attr.purpose,
+    purpose: summaryText,
+    readmeSummary: repo.readmeSummary || '',
+    readmeImages: Array.isArray(repo.readmeImages) ? repo.readmeImages : [],
+    coverImage: coverUrl,
     createdAt: repo.createdAt,
     pushedAt: repo.pushedAt,
     stars: repo.stars || 0,
@@ -379,12 +391,12 @@ export function buildLiveNewPoi(repo, existingCount) {
     text_image: [
       {
         small_label: `Auto-Discovered Live from GitHub · ${createdStr}`,
-        image: { url: './apps/codeshift-preview.svg', dimensions: { width: 1200, height: 800 } },
+        image: { url: coverUrl || './apps/codeshift-preview.svg', dimensions: { width: 1200, height: 800 } },
         quote: `Created for ${attr.patron.name} in ${attr.city}.`,
         large_text: [
           {
             type: 'paragraph',
-            html: `<strong>Purpose:</strong> ${attr.purpose}`,
+            html: `<strong>README Summary:</strong> ${summaryText}`,
           },
           {
             type: 'paragraph',
@@ -465,19 +477,23 @@ export async function syncLiveGitHub({ force = false, basePoiCount = 22 } = {}) 
       const jsonRepos = await reposRes.json();
       if (Array.isArray(jsonRepos)) {
         mode = 'live';
-        liveRepos = jsonRepos.map((r) => ({
-          name: r.name,
-          description: r.description || '',
-          url: r.html_url,
-          homepageUrl: r.homepage || '',
-          createdAt: r.created_at,
-          updatedAt: r.updated_at,
-          pushedAt: r.pushed_at,
-          stars: r.stargazers_count || 0,
-          language: r.language || 'Code',
-          isFork: !!r.fork,
-          topics: r.topics || [],
-        }));
+        liveRepos = jsonRepos
+          .filter((r) => isOwnedByProfile(r.html_url, r.owner?.login) && !r.fork && !r.private)
+          .map((r) => ({
+            name: r.name,
+            owner: GITHUB_USER,
+            description: r.description || '',
+            url: r.html_url,
+            homepageUrl: r.homepage || '',
+            defaultBranch: r.default_branch || 'main',
+            createdAt: r.created_at,
+            updatedAt: r.updated_at,
+            pushedAt: r.pushed_at,
+            stars: r.stargazers_count || 0,
+            language: r.language || 'Code',
+            isFork: false,
+            topics: r.topics || [],
+          }));
       }
     } else {
       errorNote = buildFeed
@@ -543,46 +559,67 @@ export async function syncLiveGitHub({ force = false, basePoiCount = 22 } = {}) 
     errorNote = 'Offline or rate-limited — showing curated snapshot';
   }
 
-  // Merge repos (priority: live API > deploy buildFeed > compiled REPO_SNAPSHOT)
-  const snapshotByName = new Map(REPO_SNAPSHOT.map((r) => [r.name, r]));
+  // Merge repos strictly owned by GITHUB_USER (priority: live API > deploy buildFeed > owned REPO_SNAPSHOT)
+  const ownedSnapshot = REPO_SNAPSHOT.filter((s) => isOwnedByProfile(s.url, s.owner) && !s.isFork);
+  const snapshotByName = new Map(ownedSnapshot.map((r) => [r.name, r]));
   const mergedMap = new Map();
 
-  for (const s of REPO_SNAPSHOT) {
-    mergedMap.set(s.name, { ...s, releases: s.releases || [] });
+  for (const s of ownedSnapshot) {
+    mergedMap.set(s.name, { ...s, owner: GITHUB_USER, releases: s.releases || [] });
   }
   if (Array.isArray(buildFeed?.repos)) {
     for (const bf of buildFeed.repos) {
+      if (!isOwnedByProfile(bf.url, bf.owner) || bf.isFork) continue;
       const prev = mergedMap.get(bf.name);
       const isDiscoveredLive = !snapshotByName.has(bf.name);
-      mergedMap.set(bf.name, { ...(prev || {}), ...bf, isDiscoveredLive });
+      mergedMap.set(bf.name, {
+        ...(prev || {}),
+        ...bf,
+        owner: GITHUB_USER,
+        readmeImages: Array.isArray(bf.readmeImages) ? bf.readmeImages : prev?.readmeImages || [],
+        coverImage: bf.coverImage || prev?.coverImage || '',
+        readmeSummary: bf.readmeSummary || prev?.readmeSummary || '',
+        readmeUrl: bf.readmeUrl || prev?.readmeUrl || `${bf.url}#readme`,
+        isDiscoveredLive,
+      });
     }
   }
   if (liveRepos) {
     for (const lr of liveRepos) {
+      if (!isOwnedByProfile(lr.url, lr.owner) || lr.isFork) continue;
       const prev = mergedMap.get(lr.name);
       const isDiscoveredLive = !snapshotByName.has(lr.name);
       mergedMap.set(lr.name, {
         ...(prev || {}),
         ...lr,
+        owner: GITHUB_USER,
+        // Preserve CI-extracted README metadata and profile-only images
+        readmeImages: prev?.readmeImages || [],
+        coverImage: prev?.coverImage || '',
+        readmeSummary: prev?.readmeSummary || '',
+        readmeUrl: prev?.readmeUrl || `${lr.url}#readme`,
         releases: fetchedReleaseRepos[lr.name] || prev?.releases || [],
         isDiscoveredLive,
       });
     }
   }
 
-  // Merge releases (compiled snapshot + deploy buildFeed + live API)
+  // Merge releases strictly from GITHUB_USER repos
   const relKey = (x) => `${x.repo}::${x.tagName}`;
   const releaseMap = new Map();
   for (const rel of RELEASE_SNAPSHOT) {
+    if (!isOwnedByProfile(rel.url, rel.owner)) continue;
     releaseMap.set(relKey(rel), rel);
   }
   if (Array.isArray(buildFeed?.releases)) {
     for (const rel of buildFeed.releases) {
+      if (!isOwnedByProfile(rel.url, rel.owner)) continue;
       releaseMap.set(relKey(rel), rel);
     }
   }
   for (const relList of Object.values(fetchedReleaseRepos)) {
     for (const rel of relList) {
+      if (!isOwnedByProfile(rel.url, rel.owner)) continue;
       releaseMap.set(relKey(rel), rel);
     }
   }
@@ -613,8 +650,8 @@ export async function syncLiveGitHub({ force = false, basePoiCount = 22 } = {}) 
         poiUid: attr.poiUid,
         patron: attr.patron,
         city: attr.city,
-        purpose: attr.purpose,
-        isCoursework: isCourseworkRepo(r.name),
+        purpose: r.readmeSummary || attr.purpose,
+        isCoursework: typeof r.isCoursework === 'boolean' ? r.isCoursework : isCourseworkRepo(r.name),
       };
     })
     .sort((a, b) => new Date(b.pushedAt || b.createdAt) - new Date(a.pushedAt || a.createdAt));

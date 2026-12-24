@@ -134,14 +134,30 @@
             class="releaseCard"
             :class="{ 'is-new': repo.isDiscoveredLive }"
           >
+            <a
+              v-if="repo.coverImage"
+              :href="repo.url"
+              target="_blank"
+              rel="noopener"
+              class="repoCoverLink"
+            >
+              <img
+                :src="repo.coverImage"
+                :alt="`${repo.name} README preview`"
+                class="repoCoverImg"
+                loading="lazy"
+                @error="(e) => (e.target.parentElement.style.display = 'none')"
+              />
+            </a>
             <div class="releaseCard__top">
               <span v-if="repo.isDiscoveredLive" class="tagPill tagPill--new">LIVE NEW</span>
+              <span v-if="repo.readmeImages?.length" class="imgCountPill">{{ repo.readmeImages.length }} IMG</span>
               <span class="langPill">{{ repo.language || 'Code' }}</span>
               <span class="cityPill">{{ repo.city }}</span>
               <span class="dateText">{{ repo.stars }}★</span>
             </div>
             <h3>{{ repo.name }}</h3>
-            <p class="releaseNotes">{{ cleanReleaseNotes(repo.purpose) }}</p>
+            <p class="releaseNotes">{{ cleanReleaseNotes(repo.readmeSummary || repo.purpose) }}</p>
             <p class="patronRow">
               For:
               <a :href="repo.patron?.url" target="_blank" rel="noopener">{{ repo.patron?.name }}</a>
@@ -149,6 +165,7 @@
             </p>
             <div class="cardActions">
               <a :href="repo.url" target="_blank" rel="noopener" class="actionLink">GITHUB REPO ↗</a>
+              <a v-if="repo.readmeUrl" :href="repo.readmeUrl" target="_blank" rel="noopener" class="actionLink">README ↗</a>
               <a v-if="repo.homepageUrl" :href="repo.homepageUrl" target="_blank" rel="noopener" class="actionLink">LIVE APP ↗</a>
               <router-link :to="`/locations/${repoLinkUid(repo)}`" class="actionLink actionLink--alt">
                 VIEW STOP →
@@ -480,6 +497,36 @@ onMounted(() => {
 
 .releaseCard.is-new {
   border-top-color: #dfd2bc;
+}
+
+.repoCoverLink {
+  display: block;
+  margin: -20px -22px 4px;
+  overflow: hidden;
+  background: #1a2028;
+  border-bottom: 2px solid #2c3a4b;
+  aspect-ratio: 16 / 9;
+}
+
+.repoCoverImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.28s ease;
+}
+
+.repoCoverLink:hover .repoCoverImg {
+  transform: scale(1.03);
+}
+
+.imgCountPill {
+  background: #1e242c;
+  color: #dfd2bc;
+  font-size: 1.05rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  letter-spacing: 0.04em;
 }
 
 .releaseCard__top {

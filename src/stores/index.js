@@ -55,8 +55,9 @@ export const useGitHubStore = defineStore('github-live', {
         this.autoPois = res.autoPois;
         this.rewindCommits = res.rewindCommits || [];
 
-        // Merge any newly discovered GitHub POIs onto the POI store automatically
+        // Enrich existing POIs & merge any newly discovered GitHub POIs onto the POI store automatically
         const poiStore = usePointOfInterestStore();
+        poiStore.enrichPoisFromGitHub(res.repos);
         poiStore.mergeAutoDiscoveredPois(res.autoPois);
       } finally {
         this.syncing = false;
@@ -98,6 +99,27 @@ export const usePointOfInterestStore = defineStore('points-of-interest', {
       this.pointsOfInterest = [...POINTS_OF_INTEREST];
       this.activePointsOfInterest = [...POINTS_OF_INTEREST];
       return this.pointsOfInterest;
+    },
+    enrichPoisFromGitHub(repos = []) {
+      if (!repos.length) return;
+      const byName = new Map(repos.map((r) => [r.name.toLowerCase(), r]));
+      this.pointsOfInterest = this.pointsOfInterest.map((p) => {
+        if (!p.repoName) return p;
+        const match = byName.get(p.repoName.toLowerCase());
+        if (!match) return p;
+        return {
+          ...p,
+          readmeImages: Array.isArray(match.readmeImages) && match.readmeImages.length ? match.readmeImages : p.readmeImages || [],
+          coverImage: match.coverImage || p.coverImage || '',
+          readmeSummary: match.readmeSummary || p.readmeSummary || '',
+          readmeUrl: match.readmeUrl || p.readmeUrl || '',
+        };
+      });
+      if (this.activeClientFilter === 'all') {
+        this.activePointsOfInterest = [...this.pointsOfInterest];
+      } else {
+        this.activePointsOfInterest = this.pointsOfInterest.filter((p) => p.client?.id === this.activeClientFilter);
+      }
     },
     mergeAutoDiscoveredPois(autoPois = []) {
       const existingUids = new Set(this.pointsOfInterest.map((p) => p.uid));
