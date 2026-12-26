@@ -85,26 +85,26 @@ _Auto-synced exclusively from public [`kaushalboii`](https://github.com/kaushalb
       <sub>Open-source full-page screenshot extension for Chrome, Edge, Brave, and Arc. No ads, no paywalled editor, no telemetry, and no broad &quot;Read your…</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/kaushalboii/tink"><img src="https://raw.githubusercontent.com/kaushalboii/tink/main/docs/kanchipuram/frames/K03_warp_threads.webp" alt="tink" width="100%" /></a><br />
+      <a href="https://github.com/kaushalboii/tink"><img src="https://raw.githubusercontent.com/kaushalboii/tink/main/docs/og-preview.jpg" alt="tink" width="100%" /></a><br />
       <strong><a href="https://github.com/kaushalboii/tink">tink</a></strong> <sub><code>Python</code> · <a href="https://kaushalboii.github.io/tink/">Live ↗</a></sub><br />
       <sub>Kanchipuram · காஞ்சிபுரம் — One Gold Thread</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/kaushalboii/earthly"><img src="https://raw.githubusercontent.com/kaushalboii/earthly/main/.github/screenshots/samurai-profile.jpg" alt="earthly" width="100%" /></a><br />
+      <a href="https://github.com/kaushalboii/earthly"><img src="https://raw.githubusercontent.com/kaushalboii/earthly/main/.github/screenshots/evening-sunset.jpg" alt="earthly" width="100%" /></a><br />
       <strong><a href="https://github.com/kaushalboii/earthly">earthly</a></strong> <sub><code>HTML</code> · <a href="https://kaushalboii.github.io/earthly/">Live ↗</a></sub><br />
       <sub>A real-time Three.js WebGL2 HDR 24-hour countryside horizon — synced by default to your real local morning, midday, golden sunset, and moonlit night…</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/kaushalboii/imprints"><img src="https://raw.githubusercontent.com/kaushalboii/imprints/main/docs/readme/flow-reel.png" alt="imprints" width="100%" /></a><br />
+      <a href="https://github.com/kaushalboii/imprints"><img src="https://raw.githubusercontent.com/kaushalboii/imprints/main/docs/readme/map.png" alt="imprints" width="100%" /></a><br />
       <strong><a href="https://github.com/kaushalboii/imprints">imprints</a></strong> <sub><code>JavaScript</code> · ★ 1 · <a href="https://kaushalboii.github.io/imprints/">Live ↗</a></sub><br />
       <sub>Private Visual Archive &amp; Memories Vault by M Kaushal Maran</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/kaushalboii/kaushals-deck"><img src="https://raw.githubusercontent.com/kaushalboii/kaushals-deck/main/docs/readme/hero-light.png" alt="kaushals-deck" width="100%" /></a><br />
+      <a href="https://github.com/kaushalboii/kaushals-deck"><img src="https://raw.githubusercontent.com/kaushalboii/kaushals-deck/main/docs/readme/hero-dark.png" alt="kaushals-deck" width="100%" /></a><br />
       <strong><a href="https://github.com/kaushalboii/kaushals-deck">kaushals-deck</a></strong> <sub><code>JavaScript</code> · <a href="https://kaushalboii.github.io/kaushals-deck/">Live ↗</a></sub><br />
       <sub>KM—61 · Kaushal Maran's 3D Keyboard Portfolio</sub>
     </td>
@@ -140,7 +140,7 @@ _Auto-synced exclusively from public [`kaushalboii`](https://github.com/kaushalb
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/kaushalboii/rewind"><img src="https://raw.githubusercontent.com/kaushalboii/rewind/main/docs/readme/rewind-live3d.png" alt="rewind" width="100%" /></a><br />
+      <a href="https://github.com/kaushalboii/rewind"><img src="https://raw.githubusercontent.com/kaushalboii/rewind/main/docs/readme/rewind-intro.png" alt="rewind" width="100%" /></a><br />
       <strong><a href="https://github.com/kaushalboii/rewind">rewind</a></strong> <sub><code>JavaScript</code> · ★ 11 · <a href="https://kaushalboii.github.io/rewind/">Live ↗</a></sub><br />
       <sub>Interactive South India Spatial Archive, Live 3D Web Showcase &amp; GitHub Releases Tracker</sub>
     </td>
