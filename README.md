@@ -68,14 +68,14 @@ _Auto-synced exclusively from public [`kaushalboii`](https://github.com/kaushalb
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/kaushalboii/Nothing-to-listen-to"><img src="https://raw.githubusercontent.com/kaushalboii/Nothing-to-listen-to/main/docs/assets/desktop-hero.jpg" alt="Nothing-to-listen-to" width="100%" /></a><br />
-      <strong><a href="https://github.com/kaushalboii/Nothing-to-listen-to">Nothing-to-listen-to</a></strong> <sub><code>TypeScript</code> · ★ 12 · <a href="https://kaushalboii.github.io/Nothing-to-listen-to/">Live ↗</a></sub><br />
-      <sub>An immersive, ad-free WebGL 3D musical universe with real-time multi-user Jam sessions, custom playlists, lossless low-data streaming, and mobile…</sub>
-    </td>
-    <td width="50%" valign="top">
       <a href="https://github.com/kaushalboii/MyDiary"><img src="https://raw.githubusercontent.com/kaushalboii/MyDiary/main/docs/screenshots/desktop-shelf-light.png" alt="MyDiary" width="100%" /></a><br />
       <strong><a href="https://github.com/kaushalboii/MyDiary">MyDiary</a></strong> <sub><code>TypeScript</code> · ★ 7 · <a href="https://kaushalboii.github.io/MyDiary/">Live ↗</a></sub><br />
       <sub>An editorial 3D physical memory library &amp; interactive flipbook diary built with Next.js 16, React 19, Three.js, and Tailwind CSS v4. Experience…</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/kaushalboii/Nothing-to-listen-to"><img src="https://raw.githubusercontent.com/kaushalboii/Nothing-to-listen-to/main/docs/assets/desktop-hero.jpg" alt="Nothing-to-listen-to" width="100%" /></a><br />
+      <strong><a href="https://github.com/kaushalboii/Nothing-to-listen-to">Nothing-to-listen-to</a></strong> <sub><code>TypeScript</code> · ★ 12 · <a href="https://kaushalboii.github.io/Nothing-to-listen-to/">Live ↗</a></sub><br />
+      <sub>An immersive, ad-free WebGL 3D musical universe with real-time multi-user Jam sessions, custom playlists, lossless low-data streaming, and mobile…</sub>
     </td>
   </tr>
   <tr>
