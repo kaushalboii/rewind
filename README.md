@@ -68,32 +68,32 @@ _Auto-synced exclusively from public [`kaushalboii`](https://github.com/kaushalb
 <table>
   <tr>
     <td width="50%" valign="top">
+      <a href="https://github.com/kaushalboii/Nothing-to-listen-to"><img src="https://raw.githubusercontent.com/kaushalboii/Nothing-to-listen-to/main/docs/assets/desktop-hero.jpg" alt="Nothing-to-listen-to" width="100%" /></a><br />
+      <strong><a href="https://github.com/kaushalboii/Nothing-to-listen-to">Nothing-to-listen-to</a></strong> <sub><code>TypeScript</code> · ★ 13 · <a href="https://kaushalboii.github.io/Nothing-to-listen-to/">Live ↗</a></sub><br />
+      <sub>An immersive, ad-free WebGL 3D musical universe with real-time multi-user Jam sessions, custom playlists, lossless low-data streaming, and mobile…</sub>
+    </td>
+    <td width="50%" valign="top">
       <a href="https://github.com/kaushalboii/MyDiary"><img src="https://raw.githubusercontent.com/kaushalboii/MyDiary/main/docs/screenshots/desktop-shelf-light.png" alt="MyDiary" width="100%" /></a><br />
       <strong><a href="https://github.com/kaushalboii/MyDiary">MyDiary</a></strong> <sub><code>TypeScript</code> · ★ 7 · <a href="https://kaushalboii.github.io/MyDiary/">Live ↗</a></sub><br />
       <sub>An editorial 3D physical memory library &amp; interactive flipbook diary built with Next.js 16, React 19, Three.js, and Tailwind CSS v4. Experience…</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/kaushalboii/Nothing-to-listen-to"><img src="https://raw.githubusercontent.com/kaushalboii/Nothing-to-listen-to/main/docs/assets/desktop-hero.jpg" alt="Nothing-to-listen-to" width="100%" /></a><br />
-      <strong><a href="https://github.com/kaushalboii/Nothing-to-listen-to">Nothing-to-listen-to</a></strong> <sub><code>TypeScript</code> · ★ 12 · <a href="https://kaushalboii.github.io/Nothing-to-listen-to/">Live ↗</a></sub><br />
-      <sub>An immersive, ad-free WebGL 3D musical universe with real-time multi-user Jam sessions, custom playlists, lossless low-data streaming, and mobile…</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/kaushalboii/Orbs"><img src="https://raw.githubusercontent.com/kaushalboii/Orbs/main/docs/assets/orbs-states-light.png" alt="Orbs" width="100%" /></a><br />
-      <strong><a href="https://github.com/kaushalboii/Orbs">Orbs</a></strong> <sub><code>Swift</code> · <a href="https://kaushalboii.github.io/Orbs/">Live ↗</a></sub><br />
+      <strong><a href="https://github.com/kaushalboii/Orbs">Orbs</a></strong> <sub><code>Swift</code> · ★ 1 · <a href="https://kaushalboii.github.io/Orbs/">Live ↗</a></sub><br />
       <sub>A 100% offline, ultra-minimal macOS file &amp; image converter you can summon over any app with ⌃⌘O .</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/kaushalboii/clicksite"><img src="https://raw.githubusercontent.com/kaushalboii/clicksite/main/assets/banner.svg" alt="clicksite" width="100%" /></a><br />
-      <strong><a href="https://github.com/kaushalboii/clicksite">clicksite</a></strong> <sub><code>JavaScript</code> · <a href="https://kaushalboii.github.io/clicksite/">Live ↗</a></sub><br />
+      <strong><a href="https://github.com/kaushalboii/clicksite">clicksite</a></strong> <sub><code>JavaScript</code> · ★ 1 · <a href="https://kaushalboii.github.io/clicksite/">Live ↗</a></sub><br />
       <sub>Open-source full-page screenshot extension for Chrome, Edge, Brave, and Arc. No ads, no paywalled editor, no telemetry, and no broad &quot;Read your…</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/kaushalboii/tink"><img src="https://raw.githubusercontent.com/kaushalboii/tink/main/docs/og-preview.jpg" alt="tink" width="100%" /></a><br />
-      <strong><a href="https://github.com/kaushalboii/tink">tink</a></strong> <sub><code>Python</code> · <a href="https://kaushalboii.github.io/tink/">Live ↗</a></sub><br />
+      <strong><a href="https://github.com/kaushalboii/tink">tink</a></strong> <sub><code>Python</code> · ★ 1 · <a href="https://kaushalboii.github.io/tink/">Live ↗</a></sub><br />
       <sub>Kanchipuram · காஞ்சிபுரம் — One Gold Thread</sub>
     </td>
     <td width="50%" valign="top">
@@ -105,7 +105,7 @@ _Auto-synced exclusively from public [`kaushalboii`](https://github.com/kaushalb
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/kaushalboii/imprints"><img src="https://raw.githubusercontent.com/kaushalboii/imprints/main/docs/readme/map.png" alt="imprints" width="100%" /></a><br />
-      <strong><a href="https://github.com/kaushalboii/imprints">imprints</a></strong> <sub><code>JavaScript</code> · ★ 1 · <a href="https://kaushalboii.github.io/imprints/">Live ↗</a></sub><br />
+      <strong><a href="https://github.com/kaushalboii/imprints">imprints</a></strong> <sub><code>JavaScript</code> · ★ 2 · <a href="https://kaushalboii.github.io/imprints/">Live ↗</a></sub><br />
       <sub>Private Visual Archive &amp; Memories Vault by M Kaushal Maran</sub>
     </td>
     <td width="50%" valign="top">
@@ -141,12 +141,12 @@ _Auto-synced exclusively from public [`kaushalboii`](https://github.com/kaushalb
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/kaushalboii/codeshift"><img src="https://raw.githubusercontent.com/kaushalboii/codeshift/main/public/preview.svg" alt="codeshift" width="100%" /></a><br />
-      <strong><a href="https://github.com/kaushalboii/codeshift">codeshift</a></strong> <sub><code>JavaScript</code> · ★ 14 · <a href="https://kaushalboii.github.io/codeshift/">Live ↗</a></sub><br />
+      <strong><a href="https://github.com/kaushalboii/codeshift">codeshift</a></strong> <sub><code>JavaScript</code> · ★ 15 · <a href="https://kaushalboii.github.io/codeshift/">Live ↗</a></sub><br />
       <sub>⚡ CodeShift — Real-Time Collaborative Code Sharing</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/kaushalboii/rewind"><img src="https://raw.githubusercontent.com/kaushalboii/rewind/main/docs/readme/rewind-intro.png" alt="rewind" width="100%" /></a><br />
-      <strong><a href="https://github.com/kaushalboii/rewind">rewind</a></strong> <sub><code>JavaScript</code> · ★ 11 · <a href="https://kaushalboii.github.io/rewind/">Live ↗</a></sub><br />
+      <strong><a href="https://github.com/kaushalboii/rewind">rewind</a></strong> <sub><code>JavaScript</code> · ★ 12 · <a href="https://kaushalboii.github.io/rewind/">Live ↗</a></sub><br />
       <sub>Interactive South India Spatial Archive, Live 3D Web Showcase &amp; GitHub Releases Tracker</sub>
     </td>
   </tr>
