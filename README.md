@@ -73,45 +73,45 @@ _Auto-synced exclusively from public [`kaushalboii`](https://github.com/kaushalb
       <sub>An immersive, ad-free WebGL 3D musical universe with real-time multi-user Jam sessions, custom playlists, lossless low-data streaming, and mobile…</sub>
     </td>
     <td width="50%" valign="top">
+      <a href="https://github.com/kaushalboii/kaushals-deck"><img src="https://raw.githubusercontent.com/kaushalboii/kaushals-deck/main/docs/readme/hero-dark.png" alt="kaushals-deck" width="100%" /></a><br />
+      <strong><a href="https://github.com/kaushalboii/kaushals-deck">kaushals-deck</a></strong> <sub><code>JavaScript</code> · <a href="https://kaushalboii.github.io/kaushals-deck/">Live ↗</a></sub><br />
+      <sub>KM—61 · Kaushal Maran's 3D Keyboard Portfolio</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <a href="https://github.com/kaushalboii/MyDiary"><img src="https://raw.githubusercontent.com/kaushalboii/MyDiary/main/docs/screenshots/desktop-shelf-light.png" alt="MyDiary" width="100%" /></a><br />
       <strong><a href="https://github.com/kaushalboii/MyDiary">MyDiary</a></strong> <sub><code>TypeScript</code> · ★ 7 · <a href="https://kaushalboii.github.io/MyDiary/">Live ↗</a></sub><br />
       <sub>An editorial 3D physical memory library &amp; interactive flipbook diary built with Next.js 16, React 19, Three.js, and Tailwind CSS v4. Experience…</sub>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/kaushalboii/Orbs"><img src="https://raw.githubusercontent.com/kaushalboii/Orbs/main/docs/assets/orbs-states-light.png" alt="Orbs" width="100%" /></a><br />
       <strong><a href="https://github.com/kaushalboii/Orbs">Orbs</a></strong> <sub><code>Swift</code> · ★ 1 · <a href="https://kaushalboii.github.io/Orbs/">Live ↗</a></sub><br />
       <sub>A 100% offline, ultra-minimal macOS file &amp; image converter you can summon over any app with ⌃⌘O .</sub>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/kaushalboii/clicksite"><img src="https://raw.githubusercontent.com/kaushalboii/clicksite/main/assets/banner.svg" alt="clicksite" width="100%" /></a><br />
       <strong><a href="https://github.com/kaushalboii/clicksite">clicksite</a></strong> <sub><code>JavaScript</code> · ★ 1 · <a href="https://kaushalboii.github.io/clicksite/">Live ↗</a></sub><br />
       <sub>Open-source full-page screenshot extension for Chrome, Edge, Brave, and Arc. No ads, no paywalled editor, no telemetry, and no broad &quot;Read your…</sub>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/kaushalboii/tink"><img src="https://raw.githubusercontent.com/kaushalboii/tink/main/docs/og-preview.jpg" alt="tink" width="100%" /></a><br />
       <strong><a href="https://github.com/kaushalboii/tink">tink</a></strong> <sub><code>Python</code> · ★ 1 · <a href="https://kaushalboii.github.io/tink/">Live ↗</a></sub><br />
       <sub>Kanchipuram · காஞ்சிபுரம் — One Gold Thread</sub>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/kaushalboii/earthly"><img src="https://raw.githubusercontent.com/kaushalboii/earthly/main/.github/screenshots/evening-sunset.jpg" alt="earthly" width="100%" /></a><br />
       <strong><a href="https://github.com/kaushalboii/earthly">earthly</a></strong> <sub><code>HTML</code> · <a href="https://kaushalboii.github.io/earthly/">Live ↗</a></sub><br />
       <sub>A real-time Three.js WebGL2 HDR 24-hour countryside horizon — synced by default to your real local morning, midday, golden sunset, and moonlit night…</sub>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/kaushalboii/imprints"><img src="https://raw.githubusercontent.com/kaushalboii/imprints/main/docs/readme/map.png" alt="imprints" width="100%" /></a><br />
       <strong><a href="https://github.com/kaushalboii/imprints">imprints</a></strong> <sub><code>JavaScript</code> · ★ 2 · <a href="https://kaushalboii.github.io/imprints/">Live ↗</a></sub><br />
       <sub>Private Visual Archive &amp; Memories Vault by M Kaushal Maran</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/kaushalboii/kaushals-deck"><img src="https://raw.githubusercontent.com/kaushalboii/kaushals-deck/main/docs/readme/hero-dark.png" alt="kaushals-deck" width="100%" /></a><br />
-      <strong><a href="https://github.com/kaushalboii/kaushals-deck">kaushals-deck</a></strong> <sub><code>JavaScript</code> · <a href="https://kaushalboii.github.io/kaushals-deck/">Live ↗</a></sub><br />
-      <sub>KM—61 · Kaushal Maran's 3D Keyboard Portfolio</sub>
     </td>
   </tr>
   <tr>
