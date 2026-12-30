@@ -73,16 +73,16 @@ _Auto-synced exclusively from public [`kaushalboii`](https://github.com/kaushalb
       <sub>An immersive, ad-free WebGL 3D musical universe with real-time multi-user Jam sessions, custom playlists, lossless low-data streaming, and mobile…</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/kaushalboii/kaushals-deck"><img src="https://raw.githubusercontent.com/kaushalboii/kaushals-deck/main/docs/readme/hero-dark.png" alt="kaushals-deck" width="100%" /></a><br />
-      <strong><a href="https://github.com/kaushalboii/kaushals-deck">kaushals-deck</a></strong> <sub><code>JavaScript</code> · <a href="https://kaushalboii.github.io/kaushals-deck/">Live ↗</a></sub><br />
-      <sub>KM—61 · Kaushal Maran's 3D Keyboard Portfolio</sub>
+      <a href="https://github.com/kaushalboii/MyDiary"><img src="https://raw.githubusercontent.com/kaushalboii/MyDiary/main/docs/screenshots/desktop-shelf-light.png" alt="MyDiary" width="100%" /></a><br />
+      <strong><a href="https://github.com/kaushalboii/MyDiary">MyDiary</a></strong> <sub><code>TypeScript</code> · ★ 7 · <a href="https://kaushalboii.github.io/MyDiary/">Live ↗</a></sub><br />
+      <sub>An editorial 3D physical memory library &amp; interactive flipbook diary built with Next.js 16, React 19, Three.js, and Tailwind CSS v4. Experience…</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/kaushalboii/MyDiary"><img src="https://raw.githubusercontent.com/kaushalboii/MyDiary/main/docs/screenshots/desktop-shelf-light.png" alt="MyDiary" width="100%" /></a><br />
-      <strong><a href="https://github.com/kaushalboii/MyDiary">MyDiary</a></strong> <sub><code>TypeScript</code> · ★ 7 · <a href="https://kaushalboii.github.io/MyDiary/">Live ↗</a></sub><br />
-      <sub>An editorial 3D physical memory library &amp; interactive flipbook diary built with Next.js 16, React 19, Three.js, and Tailwind CSS v4. Experience…</sub>
+      <a href="https://github.com/kaushalboii/kaushals-deck"><img src="https://raw.githubusercontent.com/kaushalboii/kaushals-deck/main/docs/readme/hero-dark.png" alt="kaushals-deck" width="100%" /></a><br />
+      <strong><a href="https://github.com/kaushalboii/kaushals-deck">kaushals-deck</a></strong> <sub><code>JavaScript</code> · <a href="https://kaushalboii.github.io/kaushals-deck/">Live ↗</a></sub><br />
+      <sub>KM—61 · Kaushal Maran's 3D Keyboard Portfolio</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/kaushalboii/Orbs"><img src="https://raw.githubusercontent.com/kaushalboii/Orbs/main/docs/assets/orbs-states-light.png" alt="Orbs" width="100%" /></a><br />
