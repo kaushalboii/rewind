@@ -63,7 +63,7 @@
 ## All Public Projects (Auto-Synced from GitHub READMEs)
 
 <!-- AUTO-PROJECTS:START -->
-_Auto-synced exclusively from public [`kaushalboii`](https://github.com/kaushalboii) repositories and their `README.md` files (43 projects · 14 with profile-hosted preview images)._
+_Auto-synced exclusively from public [`kaushalboii`](https://github.com/kaushalboii) repositories and their `README.md` files (44 projects · 14 with profile-hosted preview images)._
 
 <table>
   <tr>
@@ -153,11 +153,12 @@ _Auto-synced exclusively from public [`kaushalboii`](https://github.com/kaushalb
 </table>
 
 <details>
-<summary>More public <code>kaushalboii</code> projects (29)</summary>
+<summary>More public <code>kaushalboii</code> projects (30)</summary>
 
 | Project | Language | Summary | Links |
 | :--- | :--- | :--- | :--- |
 | **Live-news-updated-India** | `HTML` | 🔴 India News Radar · Live News Updated India | [Repo](https://github.com/kaushalboii/Live-news-updated-India) · [Live](https://kaushalboii.github.io/Live-news-updated-India/) |
+| **Pexvo** | `JavaScript` | A clean, ad-free torrent and media player hosted 100% on GitHub Pages with a Rust WebAssembly core (18 KB) — no local… | [Repo](https://github.com/kaushalboii/Pexvo) · [Live](https://kaushalboii.github.io/Pexvo/) |
 | **sheafcut** | `CSS` | Website builder and live stem-by-stem bouquet studio for independent florists — built as a fast, zero-dependency… | [Repo](https://github.com/kaushalboii/sheafcut) · [Live](https://kaushalboii.github.io/sheafcut/) |
 | **crack** | `Python` | A self-hosted, scope-enforced AppSec & DevSecOps platform built around test-verified deterministic remediation: scan… | [Repo](https://github.com/kaushalboii/crack) |
 | **TimeFreezeVR** | `C#` | — | [Repo](https://github.com/kaushalboii/TimeFreezeVR) |
